@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Manrope", sans-serif;
+
+  --color-leaf-deep: #18361E;
+  --color-leaf-mid: #234B2B;
+  --color-leaf: #386641;
+  --color-turmeric: #D4A017;
+  --color-turmeric-soft: #F7ECC2;
+  --color-turmeric-canvas: #FDF7DE;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FDF7DE;
+    color: #18361E;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+.font-ritual {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Pronounced Indian Banana Leaf Silhouettes */
+.leaf-shape {
+  border-radius: 0 3rem 0 3rem;
+}
+
+.leaf-shape-reverse {
+  border-radius: 3rem 0 3rem 0;
+}
+
+.leaf-shape-sm {
+  border-radius: 0 1.25rem 0 1.25rem;
+}
+
+/* Dedicated pointed Leaf Shape for Pre-Booking Only buttons */
+.btn-leaf-shape {
+  border-radius: 0 1.85rem 0 1.85rem;
+}
+
+/* Unique Temple Mandapam Chamfered Plaque Shape for Explore Our Menu button */
+.btn-plaque-shape {
+  clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+}
+
+/* Leaf-shaped Product Card with subtle inner leaf midrib highlight */
+.product-leaf-card {
+  border-radius: 0 2.75rem 0 2.75rem;
+  box-shadow: 0 10px 26px -16px rgba(24, 54, 30, 0.25);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+}
+
+.product-leaf-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -14px rgba(24, 54, 30, 0.32);
+}
+
+/* Subtle IntersectionObserver fade-in (compositor-only opacity + transform) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Authentic Indian banana-leaf midrib & parallel lateral vein texture */
+.banana-leaf-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140' viewBox='0 0 200 140'%3E%3Cg fill='none' stroke='%23386641' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 70 H200' stroke-width='1.5'/%3E%3Cpath d='M0 10 L40 70 L0 130'/%3E%3Cpath d='M40 10 L80 70 L40 130'/%3E%3Cpath d='M80 10 L120 70 L80 130'/%3E%3Cpath d='M120 10 L160 70 L120 130'/%3E%3Cpath d='M160 10 L200 70 L160 130'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 140px;
+}
+
+.banana-leaf-texture-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140' viewBox='0 0 200 140'%3E%3Cg fill='none' stroke='%23D4A017' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M0 70 H200' stroke-width='1.5'/%3E%3Cpath d='M0 10 L40 70 L0 130'/%3E%3Cpath d='M40 10 L80 70 L40 130'/%3E%3Cpath d='M80 10 L120 70 L80 130'/%3E%3Cpath d='M120 10 L160 70 L120 130'/%3E%3Cpath d='M160 10 L200 70 L160 130'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 140px;
+}

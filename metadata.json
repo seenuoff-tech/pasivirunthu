@@ -1,0 +1,6 @@
+{
+  "name": "Pasi Virundhu — Authentic Chettinad & South Indian Dining",
+  "description": "Traditional South Indian and Chettinad non-vegetarian restaurant celebrating pre-booking only banana leaf meals, stone-ground spices, seeraga samba biryanis, and Tamil hospitality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
