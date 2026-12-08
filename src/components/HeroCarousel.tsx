@@ -30,9 +30,6 @@ function filterHeroDishes(filter: HeroFilterId): SignatureDish[] {
   }
 }
 
-/* Faint Indian culinary doodle wallpaper matching the light hero backdrop */
-const INDIAN_FOOD_DOODLE_BG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%2318361E' stroke-opacity='0.07' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Clay Handi Pot --%3E%3Cpath d='M32 42c0-7 8-12 18-12s18 5 18 12c0 10-7 16-18 16s-18-6-18-16z'/%3E%3Cpath d='M36 33h28M44 24c0-3 2-5 2-7M52 24c0-3 2-5 2-7'/%3E%3C!-- Banana Leaf --%3E%3Cpath d='M135 45c14-14 38-16 56-4-14 16-38 18-56 4z'/%3E%3Cpath d='M138 44l49-3'/%3E%3C!-- Red Chilli --%3E%3Cpath d='M188 125c7 9 6 24-5 33-4-9-2-20 5-33z'/%3E%3Cpath d='M188 125c2-4 5-6 8-6'/%3E%3C!-- Star Anise / Spice --%3E%3Cpath d='M52 135v18M43 144h18M46 138l12 12M58 138l-12 12'/%3E%3C!-- Brass Tumbler & Bowl --%3E%3Cpath d='M95 190h22l-3 24H98l-3-24z'/%3E%3Cpath d='M92 186h28'/%3E%3C!-- Coastal Fish --%3E%3Cpath d='M165 202c12-10 26-10 38 0-12 10-26 10-38 0z'/%3E%3Cpath d='M203 202l9-7v14l-9-7z'/%3E%3Ccircle cx='174' cy='201' r='1.5'/%3E%3C!-- Shallot / Garlic --%3E%3Cpath d='M36 205c0-8 6-14 10-18 4 4 10 10 10 18a10 10 0 0 1-20 0z'/%3E%3C/g%3E%3C/svg%3E")`;
-
 export function HeroCarousel({
   onSelectDishForReservation,
 }: {
@@ -90,11 +87,7 @@ export function HeroCarousel({
       aria-label="Featured Indian Dishes"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden bg-[#FDF9EC] border-b border-[#386641]/25 pb-10 sm:pb-14"
-      style={{
-        backgroundImage: INDIAN_FOOD_DOODLE_BG,
-        backgroundSize: '240px 240px',
-      }}
+      className="relative overflow-hidden bg-transparent border-b border-[#386641]/25 pb-10 sm:pb-14"
     >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex gap-3 sm:gap-6 lg:gap-8">
@@ -131,10 +124,10 @@ export function HeroCarousel({
             {/* Top Split: Dark Architectural Panel + Overlapping Circular Dish Platter + Spotlight Info */}
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Column: Dark Backdrop Panel + Giant Circular Plate */}
-              <div className="lg:col-span-6 relative pt-20 pb-4 flex justify-center lg:justify-start">
+              <div className="lg:col-span-6 relative pt-28 lg:pt-20 pb-4 flex justify-center lg:justify-start">
                 {/* Dark Vertical Backdrop Panel extending from top edge behind the fixed header brand */}
                 <div
-                  className="absolute top-0 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-[225px] sm:w-[290px] lg:w-[325px] h-[270px] sm:h-[330px] lg:h-[385px] bg-[#18361E] rounded-b-sm shadow-xl overflow-hidden"
+                  className="absolute top-0 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-[225px] sm:w-[290px] lg:w-[325px] h-[300px] sm:h-[360px] lg:h-[385px] bg-[#18361E] rounded-b-sm shadow-xl overflow-hidden"
                   aria-hidden="true"
                 />
 

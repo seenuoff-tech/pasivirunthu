@@ -1,37 +1,29 @@
-import { IMAGES } from '../data/restaurantData';
+import southIndianThaliPlate from '../assets/images/south_indian_thali_plate.png';
 import {
   IndianBananaLeafAccent,
-  KolamCorner,
   LeafDivider,
-  SafeImage,
 } from './OrnamentalMotifs';
 import { RevealOnScroll } from './RevealOnScroll';
 
 export function StorySection() {
   return (
-    <section id="our-story" className="py-16 sm:py-24 bg-[#FDF7DE] border-b border-[#386641]/25">
+    <section id="our-story" className="py-16 sm:py-24 bg-transparent border-b border-[#386641]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-          {/* Asymmetrical Left Column: Leaf-Shaped Documentary Kitchen Portrait */}
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="relative flex-1 min-h-[380px] sm:min-h-[480px] border-2 border-[#386641]/60 p-3 bg-[#F7ECC2] leaf-shape-reverse">
-              <KolamCorner className="w-9 h-9 absolute bottom-2 right-2 rotate-180 z-10 pointer-events-none" />
-              <div className="relative w-full h-full overflow-hidden border border-[#D4A017]/80 leaf-shape-reverse">
-                <SafeImage
-                  src={IMAGES.storyKitchen}
-                  alt="Hands grinding whole roasted Chettinad spices in a granite stone mortar beside earthen clay pots simmering over wood embers"
-                  title="Granite Mortar & Wood-Ember Kitchen"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-4 -left-3 pointer-events-none">
-                <IndianBananaLeafAccent className="w-28 h-10" />
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Asymmetrical Left Column: Centered Rotating South Indian Banana Leaf Thali */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center">
+            <div className="relative w-[330px] h-[330px] sm:w-[430px] sm:h-[430px] lg:w-full lg:max-w-[490px] lg:h-auto lg:aspect-square flex items-center justify-center drop-shadow-[0_18px_28px_rgba(24,54,30,0.28)]">
+              <img
+                src={southIndianThaliPlate}
+                alt="Rotating South Indian banana leaf thali feast with traditional curries and rice"
+                className="w-full h-full object-contain origin-center animate-[spin_20s_linear_infinite] select-none"
+              />
             </div>
-            <p className="mt-4 text-xs sm:text-sm text-[#18361E]/80 flex items-center justify-between gap-4">
-              <span>Morning spice roasting on granite ammi stones</span>
-              <span className="text-[#386641] font-semibold whitespace-nowrap">Karaikudi Tradition</span>
-            </p>
+            <div className="mt-6 flex items-center justify-center gap-3 text-xs sm:text-sm text-[#18361E]/80">
+              <IndianBananaLeafAccent className="w-20 h-7 shrink-0" />
+              <span>Traditional Vazhai Ilai Virundhu</span>
+              <span className="text-[#386641] font-semibold whitespace-nowrap">· Karaikudi Tradition</span>
+            </div>
           </div>
 
           {/* Right Column: Storytelling & Cultural Narrative */}

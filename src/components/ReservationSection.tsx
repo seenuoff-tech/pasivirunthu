@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Calendar, CheckCircle2, Clock, Search, Users } from 'lucide-react';
-import { RESTAURANT_INFO } from '../data/restaurantData';
-import { IndianBananaLeafAccent, LeafDivider } from './OrnamentalMotifs';
+import { ArrowRight, CheckCircle2, Search } from 'lucide-react';
+import { IMAGES, RESTAURANT_INFO } from '../data/restaurantData';
+import { SafeImage } from './OrnamentalMotifs';
 import { RevealOnScroll } from './RevealOnScroll';
 
 interface ReservationResponse {
@@ -186,162 +186,110 @@ export function ReservationSection({
   return (
     <section
       id="reservation"
-      className="py-16 sm:py-24 bg-[#FDF7DE] banana-leaf-texture border-b border-[#386641]/25"
+      className="py-16 sm:py-24 bg-transparent border-b border-[#386641]/25"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Pre-Booking Only Guidance */}
-          <div className="lg:col-span-5">
-            <RevealOnScroll>
-              <div className="flex items-center gap-3 mb-2">
-                <IndianBananaLeafAccent className="w-16 h-6 shrink-0" />
-                <p className="text-sm font-semibold text-[#386641] tracking-wide">
-                  Advance Pre-Booking Only · முன்பதிவு மட்டும்
-                </p>
-              </div>
-              <h2 className="mt-1 font-serif-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#18361E]">
-                Reserve Your Banana Leaf Table
-              </h2>
-              <div className="mt-2 flex justify-start">
-                <LeafDivider />
-              </div>
-            </RevealOnScroll>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Editorial Heading matching reference */}
+        <RevealOnScroll className="max-w-xl mx-auto text-center">
+          <p className="text-xs font-semibold text-[#386641] tracking-widest uppercase">
+            Pre-Booking Only · முன்பதிவு மட்டும்
+          </p>
+          <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#18361E] tracking-tight">
+            Make a Reservation
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-[#18361E]/75 leading-relaxed">
+            Reserve your banana leaf table today and enjoy a warm, unhurried Chettinad dining
+            experience crafted fresh for your family.
+          </p>
+        </RevealOnScroll>
 
-            <p className="mt-3 text-base leading-relaxed text-[#18361E]/90">
-              To keep our stone-ground masalas and clay-pot curries authentically fresh without
-              batch shortcuts, <strong>Pasi Virundhu operates strictly by Pre-Booking Only</strong>.
-              Reserve your session ahead so our kitchen can lay fresh Indian banana leaves for your
-              family.
-            </p>
-
-            <div className="mt-8 border-t border-[#D4A017]/55 divide-y divide-[#386641]/20 text-sm">
-              <div className="py-4 flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-[#386641] shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-[#18361E]">Two Pre-Booked Sessions</p>
-                  <p className="text-[#18361E]/80 mt-0.5 tabular-nums">
-                    Lunch: {RESTAURANT_INFO.lunchHours} · Dinner: {RESTAURANT_INFO.dinnerHours}
-                  </p>
-                </div>
-              </div>
-
-              <div className="py-4 flex items-start gap-3.5">
-                <Users className="w-5 h-5 text-[#386641] shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-[#18361E]">Family &amp; Group Seating</p>
-                  <p className="text-[#18361E]/80 mt-0.5">
-                    Pre-book tables for 1–20 guests online. For private courtyard feasts above 20
-                    guests, call {RESTAURANT_INFO.phoneDisplay}.
-                  </p>
-                </div>
-              </div>
-
-              <div className="py-4 flex items-start gap-3.5">
-                <Calendar className="w-5 h-5 text-[#D4A017] shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-[#18361E]">Nattu Kozhi &amp; Whole Fish Note</p>
-                  <p className="text-[#18361E]/80 mt-0.5">
-                    Mention Nattu Kozhi Biryani or special spice preferences in your request so our
-                    cooks set aside fresh portions for your arrival.
-                  </p>
-                </div>
-              </div>
-            </div>
+        {/* Split Card: Food Photography Left + Deep Green Form Panel Right */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 shadow-[0_24px_60px_-20px_rgba(24,54,30,0.32)] overflow-hidden bg-[#1B3B24]">
+          {/* Left Side: Full-Bleed Indian Feast Photo */}
+          <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] lg:min-h-[540px] bg-[#142D19]">
+            <SafeImage
+              src={IMAGES.heroFeast}
+              alt="Grand South Indian non-vegetarian banana leaf feast served with traditional curries"
+              title="Pasi Virundhu Banana Leaf Feast"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
           </div>
 
-          {/* Right Column: Leaf-Shaped Pre-Booking Form & Lookup */}
-          <div className="lg:col-span-7 bg-[#F7ECC2] border-2 border-[#386641]/55 leaf-shape p-6 sm:p-8 shadow-sm">
-            {/* Mode Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#D4A017]/55">
-              <div className="flex items-center gap-2" role="tablist" aria-label="Pre-booking options">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'book'}
-                  onClick={() => setMode('book')}
-                  className={`px-4 py-2 text-sm font-semibold btn-leaf-shape transition-colors whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer ${
-                    mode === 'book'
-                      ? 'bg-[#386641] text-[#FDF7DE] border border-[#D4A017]'
-                      : 'bg-[#FDF7DE] text-[#18361E] hover:text-[#386641] border border-[#386641]/35'
-                  }`}
-                >
-                  Pre-Booking Only
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'lookup'}
-                  onClick={() => setMode('lookup')}
-                  className={`px-4 py-2 text-sm font-semibold btn-leaf-shape transition-colors whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer ${
-                    mode === 'lookup'
-                      ? 'bg-[#386641] text-[#FDF7DE] border border-[#D4A017]'
-                      : 'bg-[#FDF7DE] text-[#18361E] hover:text-[#386641] border border-[#386641]/35'
-                  }`}
-                >
-                  Verify Pre-Booking
-                </button>
-              </div>
-              <span className="text-xs font-semibold text-[#386641]">Advance booking required</span>
+          {/* Right Side: Deep Forest Green Form Panel */}
+          <div className="lg:col-span-7 bg-[#1A3923] text-[#FDF7DE] px-6 py-8 sm:px-10 sm:py-11 flex flex-col justify-center">
+            {/* Header & Mode Switch */}
+            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-7">
+              <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#FDF7DE]">
+                {mode === 'book' ? 'Reserve Your Table' : 'Verify Pre-Booking'}
+              </h3>
+
+              <button
+                type="button"
+                onClick={() => setMode((m) => (m === 'book' ? 'lookup' : 'book'))}
+                className="text-xs font-medium text-[#D4A017] hover:text-[#FDF7DE] underline underline-offset-4 transition-colors cursor-pointer"
+              >
+                {mode === 'book' ? 'Already booked? Verify code →' : '← Back to reservation'}
+              </button>
             </div>
 
             {mode === 'book' ? (
               confirmedReservation ? (
-                <div className="py-6" role="status" aria-live="polite">
+                <div className="py-2" role="status" aria-live="polite">
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="w-7 h-7 text-[#386641] shrink-0 mt-0.5"
+                      className="w-7 h-7 text-[#D4A017] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold text-[#386641] tracking-wide">
+                      <p className="text-xs font-semibold text-[#D4A017] tracking-wide uppercase">
                         Pre-Booking Confirmed
                       </p>
-                      <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#18361E] mt-0.5">
+                      <h4 className="font-serif-display text-2xl font-bold text-[#FDF7DE] mt-0.5">
                         We look forward to welcoming you, {confirmedReservation.name}
-                      </h3>
+                      </h4>
                     </div>
                   </div>
 
-                  <div className="mt-6 p-5 border border-[#386641]/45 bg-[#FDF7DE] leaf-shape-sm">
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#D4A017]/45">
-                      <span className="text-xs font-medium text-[#18361E]/75">
+                  <div className="mt-6 p-5 border border-[#D4A017]/40 bg-[#132A19]">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#FDF7DE]/15">
+                      <span className="text-xs text-[#FDF7DE]/70">
                         Pre-Booking Reference Code
                       </span>
-                      <span className="font-mono text-base font-bold text-[#386641] tracking-wider tabular-nums">
+                      <span className="font-mono text-base font-bold text-[#D4A017] tracking-wider tabular-nums">
                         {confirmedReservation.confirmationCode}
                       </span>
                     </div>
 
                     <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                       <div>
-                        <dt className="text-xs text-[#18361E]/65">Date</dt>
-                        <dd className="font-semibold text-[#18361E] tabular-nums mt-0.5">
+                        <dt className="text-xs text-[#FDF7DE]/60">Date</dt>
+                        <dd className="font-semibold text-[#FDF7DE] tabular-nums mt-0.5">
                           {confirmedReservation.date}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#18361E]/65">Time Session</dt>
-                        <dd className="font-semibold text-[#18361E] tabular-nums mt-0.5">
+                        <dt className="text-xs text-[#FDF7DE]/60">Time Session</dt>
+                        <dd className="font-semibold text-[#FDF7DE] tabular-nums mt-0.5">
                           {confirmedReservation.time}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#18361E]/65">Party Size</dt>
-                        <dd className="font-semibold text-[#18361E] tabular-nums mt-0.5">
+                        <dt className="text-xs text-[#FDF7DE]/60">Party Size</dt>
+                        <dd className="font-semibold text-[#FDF7DE] tabular-nums mt-0.5">
                           {confirmedReservation.guests}{' '}
                           {confirmedReservation.guests === 1 ? 'Guest' : 'Guests'}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#18361E]/65">Contact</dt>
-                        <dd className="font-semibold text-[#18361E] tabular-nums mt-0.5">
+                        <dt className="text-xs text-[#FDF7DE]/60">Contact</dt>
+                        <dd className="font-semibold text-[#FDF7DE] tabular-nums mt-0.5">
                           {confirmedReservation.phone}
                         </dd>
                       </div>
                       {confirmedReservation.specialRequests && (
                         <div className="sm:col-span-2">
-                          <dt className="text-xs text-[#18361E]/65">Special Requests</dt>
-                          <dd className="text-[#18361E] mt-0.5">
+                          <dt className="text-xs text-[#FDF7DE]/60">Notes</dt>
+                          <dd className="text-[#FDF7DE]/90 mt-0.5">
                             {confirmedReservation.specialRequests}
                           </dd>
                         </div>
@@ -349,13 +297,14 @@ export function ReservationSection({
                     </dl>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <div className="mt-6 flex flex-wrap items-center gap-5">
                     <button
                       type="button"
                       onClick={resetForNewBooking}
-                      className="px-5 py-2.5 text-sm font-semibold text-[#FDF7DE] bg-[#386641] hover:bg-[#18361E] leaf-shape-sm transition-colors cursor-pointer min-h-[44px]"
+                      className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-[#8E702E] hover:bg-[#A68336] text-[#FDF7DE] transition-colors cursor-pointer"
                     >
-                      New Pre-Booking
+                      <span>New Reservation</span>
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
@@ -364,51 +313,72 @@ export function ReservationSection({
                         setLookupResult(confirmedReservation);
                         setMode('lookup');
                       }}
-                      className="text-sm font-semibold text-[#386641] underline underline-offset-4 decoration-[#D4A017] hover:text-[#18361E] cursor-pointer"
+                      className="text-xs font-medium text-[#D4A017] underline underline-offset-4 hover:text-[#FDF7DE] cursor-pointer"
                     >
                       Verify Reference Code
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   {submitError && (
                     <div
                       role="alert"
-                      className="p-3.5 border border-[#18361E] bg-[#D4A017]/25 text-sm text-[#18361E] font-semibold leaf-shape-sm"
+                      className="p-3.5 border border-[#D4A017]/60 bg-[#132A19] text-sm text-[#FDF7DE]"
                     >
                       {submitError}
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {/* Full Name */}
+                  <div>
+                    <label
+                      htmlFor="res-name"
+                      className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
+                    >
+                      Full Name *
+                    </label>
+                    <input
+                      id="res-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="e.g. Aravind Natarajan"
+                      className="w-full pb-2.5 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] placeholder:text-[#FDF7DE]/35 text-sm focus:outline-none focus:border-[#D4A017] transition-colors"
+                    />
+                    {fieldErrors.name && (
+                      <p className="mt-1.5 text-xs text-[#F7C948]">{fieldErrors.name}</p>
+                    )}
+                  </div>
+
+                  {/* Email & Phone Number */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                       <label
-                        htmlFor="res-name"
-                        className="block text-sm font-semibold text-[#18361E] mb-1.5"
+                        htmlFor="res-email"
+                        className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                       >
-                        Customer Name *
+                        Email *
                       </label>
                       <input
-                        id="res-name"
-                        type="text"
+                        id="res-email"
+                        type="email"
                         required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Aravind Natarajan"
-                        className="w-full px-3.5 py-2.5 bg-[#FDF7DE] border border-[#386641]/45 text-[#18361E] text-sm focus:outline-none focus:border-[#386641] min-h-[44px]"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="guest@example.com"
+                        className="w-full pb-2.5 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] placeholder:text-[#FDF7DE]/35 text-sm focus:outline-none focus:border-[#D4A017] transition-colors"
                       />
-                      {fieldErrors.name && (
-                        <p className="mt-1 text-xs font-medium text-[#18361E] underline decoration-[#D4A017]">
-                          {fieldErrors.name}
-                        </p>
+                      {fieldErrors.email && (
+                        <p className="mt-1.5 text-xs text-[#F7C948]">{fieldErrors.email}</p>
                       )}
                     </div>
 
                     <div>
                       <label
                         htmlFor="res-phone"
-                        className="block text-sm font-semibold text-[#18361E] mb-1.5"
+                        className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                       >
                         Phone Number *
                       </label>
@@ -419,70 +389,22 @@ export function ReservationSection({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98400 12345"
-                        className="w-full px-3.5 py-2.5 bg-[#FDF7DE] border border-[#386641]/45 text-[#18361E] text-sm tabular-nums focus:outline-none focus:border-[#386641] min-h-[44px]"
+                        className="w-full pb-2.5 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] placeholder:text-[#FDF7DE]/35 text-sm tabular-nums focus:outline-none focus:border-[#D4A017] transition-colors"
                       />
                       {fieldErrors.phone && (
-                        <p className="mt-1 text-xs font-medium text-[#18361E] underline decoration-[#D4A017]">
-                          {fieldErrors.phone}
-                        </p>
+                        <p className="mt-1.5 text-xs text-[#F7C948]">{fieldErrors.phone}</p>
                       )}
                     </div>
+                  </div>
 
-                    <div>
-                      <label
-                        htmlFor="res-email"
-                        className="block text-sm font-semibold text-[#18361E] mb-1.5"
-                      >
-                        Email Address *
-                      </label>
-                      <input
-                        id="res-email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="guest@example.com"
-                        className="w-full px-3.5 py-2.5 bg-[#FDF7DE] border border-[#386641]/45 text-[#18361E] text-sm focus:outline-none focus:border-[#386641] min-h-[44px]"
-                      />
-                      {fieldErrors.email && (
-                        <p className="mt-1 text-xs font-medium text-[#18361E] underline decoration-[#D4A017]">
-                          {fieldErrors.email}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="res-guests"
-                        className="block text-sm font-semibold text-[#18361E] mb-1.5"
-                      >
-                        Number of Guests *
-                      </label>
-                      <select
-                        id="res-guests"
-                        value={guests}
-                        onChange={(e) => setGuests(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-[#FDF7DE] border border-[#386641]/45 text-[#18361E] text-sm tabular-nums focus:outline-none focus:border-[#386641] min-h-[44px]"
-                      >
-                        {[1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20].map((num) => (
-                          <option key={num} value={String(num)}>
-                            {num} {num === 1 ? 'Guest' : 'Guests'}
-                          </option>
-                        ))}
-                      </select>
-                      {fieldErrors.guests && (
-                        <p className="mt-1 text-xs font-medium text-[#18361E] underline decoration-[#D4A017]">
-                          {fieldErrors.guests}
-                        </p>
-                      )}
-                    </div>
-
+                  {/* Select Date, Time Session & Guests */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     <div>
                       <label
                         htmlFor="res-date"
-                        className="block text-sm font-semibold text-[#18361E] mb-1.5"
+                        className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                       >
-                        Reservation Date *
+                        Select Date *
                       </label>
                       <input
                         id="res-date"
@@ -491,121 +413,158 @@ export function ReservationSection({
                         min={getTodayIsoDate()}
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-[#FDF7DE] border border-[#386641]/45 text-[#18361E] text-sm tabular-nums focus:outline-none focus:border-[#386641] min-h-[44px]"
+                        style={{ colorScheme: 'dark' }}
+                        className="w-full pb-2.5 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] text-sm tabular-nums focus:outline-none focus:border-[#D4A017] transition-colors"
                       />
                       {fieldErrors.date && (
-                        <p className="mt-1 text-xs font-medium text-[#18361E] underline decoration-[#D4A017]">
-                          {fieldErrors.date}
-                        </p>
+                        <p className="mt-1.5 text-xs text-[#F7C948]">{fieldErrors.date}</p>
                       )}
                     </div>
 
                     <div>
                       <label
                         htmlFor="res-time"
-                        className="block text-sm font-semibold text-[#18361E] mb-1.5"
+                        className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                       >
-                        Reservation Time *
+                        Session Time *
                       </label>
                       <select
                         id="res-time"
                         value={time}
                         onChange={(e) => setTime(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-[#FDF7DE] border border-[#386641]/45 text-[#18361E] text-sm tabular-nums focus:outline-none focus:border-[#386641] min-h-[44px]"
+                        className="w-full pb-2.5 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] text-sm tabular-nums focus:outline-none focus:border-[#D4A017] transition-colors cursor-pointer"
                       >
                         {TIME_SLOTS.map((slot) => (
-                          <option key={slot} value={slot}>
+                          <option key={slot} value={slot} className="bg-[#1A3923] text-[#FDF7DE]">
                             {slot}
                           </option>
                         ))}
                       </select>
                       {fieldErrors.time && (
-                        <p className="mt-1 text-xs font-medium text-[#18361E] underline decoration-[#D4A017]">
-                          {fieldErrors.time}
-                        </p>
+                        <p className="mt-1.5 text-xs text-[#F7C948]">{fieldErrors.time}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="res-guests"
+                        className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
+                      >
+                        Guests *
+                      </label>
+                      <select
+                        id="res-guests"
+                        value={guests}
+                        onChange={(e) => setGuests(e.target.value)}
+                        className="w-full pb-2.5 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] text-sm tabular-nums focus:outline-none focus:border-[#D4A017] transition-colors cursor-pointer"
+                      >
+                        {[1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20].map((num) => (
+                          <option
+                            key={num}
+                            value={String(num)}
+                            className="bg-[#1A3923] text-[#FDF7DE]"
+                          >
+                            {num} {num === 1 ? 'Guest' : 'Guests'}
+                          </option>
+                        ))}
+                      </select>
+                      {fieldErrors.guests && (
+                        <p className="mt-1.5 text-xs text-[#F7C948]">{fieldErrors.guests}</p>
                       )}
                     </div>
                   </div>
 
+                  {/* Notes */}
                   <div>
                     <label
                       htmlFor="res-requests"
-                      className="block text-sm font-semibold text-[#18361E] mb-1.5"
+                      className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                     >
-                      Special Requests (Optional)
+                      Notes
                     </label>
                     <textarea
                       id="res-requests"
-                      rows={3}
+                      rows={2}
                       maxLength={500}
                       value={specialRequests}
                       onChange={(e) => setSpecialRequests(e.target.value)}
-                      placeholder="Courtyard seating, high-chair, mild spice for elders, or dishes you would like us to reserve..."
-                      className="w-full px-3.5 py-2.5 bg-[#FDF7DE] border border-[#386641]/45 text-[#18361E] text-sm focus:outline-none focus:border-[#386641]"
+                      placeholder="Courtyard seating, mild spice for elders, or pre-booked dishes..."
+                      className="w-full pb-2 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] placeholder:text-[#FDF7DE]/35 text-sm resize-none focus:outline-none focus:border-[#D4A017] transition-colors"
                     />
                   </div>
 
+                  {/* Submit Button Row */}
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <p className="text-xs text-[#18361E]/75">
-                      Pre-booking only · Tables held for 15 minutes past session start.
-                    </p>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="px-7 py-3.5 text-sm sm:text-base font-semibold text-[#FDF7DE] bg-[#386641] hover:bg-[#18361E] border-2 border-[#D4A017]/85 btn-leaf-shape disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2.5 px-7 py-3 text-sm font-semibold bg-[#8E702E] hover:bg-[#A68336] text-[#FDF7DE] disabled:opacity-60 transition-colors whitespace-nowrap cursor-pointer"
                     >
-                      {submitting ? 'Confirming Pre-Booking...' : 'Confirm Pre-Booking Only'}
+                      <span>{submitting ? 'Confirming...' : 'Reserve Now'}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
+
+                    <p className="text-[11px] text-[#FDF7DE]/60 tabular-nums">
+                      Lunch {RESTAURANT_INFO.lunchHours} · Dinner {RESTAURANT_INFO.dinnerHours}
+                    </p>
                   </div>
                 </form>
               )
             ) : (
-              <div className="mt-6">
-                <form onSubmit={handleLookup} className="flex flex-col sm:flex-row gap-3">
-                  <label htmlFor="lookup-code" className="sr-only">
-                    Pre-Booking Reference Code
-                  </label>
-                  <input
-                    id="lookup-code"
-                    type="text"
-                    value={lookupCode}
-                    onChange={(e) => setLookupCode(e.target.value)}
-                    placeholder="Enter booking code (e.g. PV-2026-4F2A)"
-                    className="flex-1 px-3.5 py-2.5 bg-[#FDF7DE] border border-[#386641]/45 text-[#18361E] text-sm font-mono uppercase focus:outline-none focus:border-[#386641] min-h-[44px]"
-                  />
+              <div className="space-y-6">
+                <p className="text-sm text-[#FDF7DE]/75">
+                  Enter your pre-booking reference code to check your banana leaf table session.
+                </p>
+                <form onSubmit={handleLookup} className="flex flex-col sm:flex-row items-stretch sm:items-end gap-4">
+                  <div className="flex-1">
+                    <label
+                      htmlFor="lookup-code"
+                      className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
+                    >
+                      Reference Code *
+                    </label>
+                    <input
+                      id="lookup-code"
+                      type="text"
+                      value={lookupCode}
+                      onChange={(e) => setLookupCode(e.target.value)}
+                      placeholder="e.g. PV-2026-4F2A"
+                      className="w-full pb-2.5 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] placeholder:text-[#FDF7DE]/35 text-sm font-mono uppercase focus:outline-none focus:border-[#D4A017]"
+                    />
+                  </div>
                   <button
                     type="submit"
                     disabled={lookupLoading}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#FDF7DE] bg-[#386641] hover:bg-[#18361E] leaf-shape-sm disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-[#8E702E] hover:bg-[#A68336] text-[#FDF7DE] disabled:opacity-60 transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <Search className="w-4 h-4" aria-hidden="true" />
-                    <span>{lookupLoading ? 'Checking...' : 'Check Pre-Booking'}</span>
+                    <span>{lookupLoading ? 'Checking...' : 'Check Booking'}</span>
                   </button>
                 </form>
 
                 {lookupError && (
-                  <p role="alert" className="mt-4 text-sm text-[#18361E] font-semibold">
+                  <p role="alert" className="text-sm text-[#F7C948]">
                     {lookupError}
                   </p>
                 )}
 
                 {lookupResult && (
-                  <div className="mt-6 p-5 border border-[#386641]/50 bg-[#FDF7DE] leaf-shape-sm">
-                    <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#D4A017]/45">
-                      <span className="font-mono text-sm font-bold text-[#386641]">
+                  <div className="p-5 border border-[#D4A017]/40 bg-[#132A19]">
+                    <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#FDF7DE]/15">
+                      <span className="font-mono text-sm font-bold text-[#D4A017]">
                         {lookupResult.confirmationCode}
                       </span>
-                      <span className="text-xs font-semibold text-[#386641]">Confirmed</span>
+                      <span className="text-xs font-semibold text-[#D4A017]">Confirmed</span>
                     </div>
-                    <p className="mt-3 text-sm font-semibold text-[#18361E]">
+                    <p className="mt-3 text-sm font-semibold text-[#FDF7DE]">
                       {lookupResult.name} · {lookupResult.guests}{' '}
                       {lookupResult.guests === 1 ? 'Guest' : 'Guests'}
                     </p>
-                    <p className="mt-1 text-sm text-[#18361E]/80 tabular-nums">
+                    <p className="mt-1 text-sm text-[#FDF7DE]/80 tabular-nums">
                       {lookupResult.date} at {lookupResult.time}
                     </p>
                     {lookupResult.specialRequests && (
-                      <p className="mt-2 text-xs text-[#18361E]/75">
+                      <p className="mt-2 text-xs text-[#FDF7DE]/70">
                         Notes: {lookupResult.specialRequests}
                       </p>
                     )}

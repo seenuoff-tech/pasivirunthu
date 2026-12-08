@@ -23,7 +23,7 @@ export function SignatureMenuSection({
   return (
     <section
       id="menu"
-      className="py-16 sm:py-24 bg-[#FDF7DE] border-b border-[#386641]/25"
+      className="py-16 sm:py-24 bg-transparent border-b border-[#386641]/25"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading matching reference layout */}

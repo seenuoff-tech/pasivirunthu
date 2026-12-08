@@ -17,9 +17,17 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FDF7DE;
+    background-color: #ffffff;
     color: #18361E;
     scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #ffffff;
+    background-image: url('./assets/images/body.jpg');
+    background-repeat: repeat;
+    background-size: 420px auto;
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4 {

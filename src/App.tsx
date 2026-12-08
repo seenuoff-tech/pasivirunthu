@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BananaLeafIntro } from './components/BananaLeafIntro';
 import { DiningRitualSection } from './components/DiningRitualSection';
 import { Footer } from './components/Footer';
 
@@ -13,9 +14,11 @@ import { ChennaiStandardSection } from './components/ChennaiStandardSection';
 
 export default function App() {
   const [preselectedDish, setPreselectedDish] = useState<string | null>(null);
+  const [introDone, setIntroDone] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDF7DE] text-[#18361E]">
+    <div className="min-h-screen flex flex-col text-[#18361E]">
+      {!introDone && <BananaLeafIntro onComplete={() => setIntroDone(true)} />}
       <Navbar />
       <main className="flex-1">
         <HeroCarousel
