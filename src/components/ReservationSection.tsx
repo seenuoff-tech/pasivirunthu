@@ -67,7 +67,9 @@ export function ReservationSection({
     setMode('book');
     setConfirmedReservation(null);
     setSpecialRequests((prev) => {
-      const note = `Pre-booking dish request: ${preselectedDish}`;
+      const note = preselectedDish.startsWith('Home Function')
+        ? preselectedDish
+        : `Pre-ordered dish: ${preselectedDish}`;
       if (!prev.trim()) return note;
       if (prev.includes(preselectedDish)) return prev;
       return `${prev.trim()} · ${preselectedDish}`;
@@ -88,13 +90,13 @@ export function ReservationSection({
     }
     const guestCount = Number(guests);
     if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 20) {
-      errors.guests = 'Party size must be between 1 and 20 guests.';
+      errors.guests = 'Portions must be between 1 and 20 servings.';
     }
     if (!date || date < getTodayIsoDate()) {
       errors.date = 'Please select today or a future date.';
     }
     if (!time) {
-      errors.time = 'Please choose a dining time slot.';
+      errors.time = 'Please choose a dispatch time slot.';
     }
     return errors;
   };
@@ -129,7 +131,7 @@ export function ReservationSection({
         if (payload?.fieldErrors) {
           setFieldErrors(payload.fieldErrors);
         }
-        setSubmitError(payload?.error || 'Could not confirm your pre-booking. Please try again.');
+        setSubmitError(payload?.error || 'Could not confirm your pre-order. Please try again.');
         return;
       }
 
@@ -137,7 +139,7 @@ export function ReservationSection({
       setFieldErrors({});
     } catch {
       setSubmitError(
-        'Unable to reach the pre-booking desk right now. Please try again or call us directly.'
+        'Unable to reach our cloud kitchen desk right now. Please try again or call us directly.'
       );
     } finally {
       setSubmitting(false);
@@ -150,7 +152,7 @@ export function ReservationSection({
     setLookupResult(null);
     const clean = lookupCode.trim().toUpperCase();
     if (!clean) {
-      setLookupError('Enter your pre-booking reference code (e.g. PV-2026-A1B2).');
+      setLookupError('Enter your pre-order reference code (e.g. PV-2026-A1B2).');
       return;
     }
 
@@ -159,12 +161,12 @@ export function ReservationSection({
       const res = await fetch(`/api/reservations/${encodeURIComponent(clean)}`);
       const payload = await res.json();
       if (!res.ok) {
-        setLookupError(payload?.error || 'Pre-booking not found.');
+        setLookupError(payload?.error || 'Pre-order not found.');
         return;
       }
       setLookupResult(payload.reservation);
     } catch {
-      setLookupError('Unable to verify pre-booking right now. Please try again.');
+      setLookupError('Unable to verify pre-order right now. Please try again.');
     } finally {
       setLookupLoading(false);
     }
@@ -189,17 +191,17 @@ export function ReservationSection({
       className="py-16 sm:py-24 bg-transparent border-b border-[#386641]/25"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Editorial Heading matching reference */}
+        {/* Centered Editorial Heading */}
         <RevealOnScroll className="max-w-xl mx-auto text-center">
           <p className="text-xs font-semibold text-[#386641] tracking-widest uppercase">
-            Pre-Booking Only · முன்பதிவு மட்டும்
+            Cloud Kitchen · Pre-Order Only · <span className="font-tamil">முன்பதிவு மட்டும்</span>
           </p>
           <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#18361E] tracking-tight">
-            Make a Reservation
+            Pre-Order Your Feast
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#18361E]/75 leading-relaxed">
-            Reserve your banana leaf table today and enjoy a warm, unhurried Chettinad dining
-            experience crafted fresh for your family.
+            Schedule your lunch or dinner batch in advance — cooked fresh to order in our cloud
+            kitchen and delivered hot with fresh banana leaves.
           </p>
         </RevealOnScroll>
 
@@ -209,8 +211,8 @@ export function ReservationSection({
           <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] lg:min-h-[540px] bg-[#142D19]">
             <SafeImage
               src={IMAGES.heroFeast}
-              alt="Grand South Indian non-vegetarian banana leaf feast served with traditional curries"
-              title="Pasi Virundhu Banana Leaf Feast"
+              alt="Grand South Indian non-vegetarian banana leaf feast prepared fresh for delivery"
+              title="Pasi Virundhu Cloud Kitchen Feast"
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
@@ -220,7 +222,7 @@ export function ReservationSection({
             {/* Header & Mode Switch */}
             <div className="flex flex-wrap items-baseline justify-between gap-4 mb-7">
               <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#FDF7DE]">
-                {mode === 'book' ? 'Reserve Your Table' : 'Verify Pre-Booking'}
+                {mode === 'book' ? 'Schedule Your Pre-Order' : 'Verify Pre-Order'}
               </h3>
 
               <button
@@ -228,7 +230,7 @@ export function ReservationSection({
                 onClick={() => setMode((m) => (m === 'book' ? 'lookup' : 'book'))}
                 className="text-xs font-medium text-[#D4A017] hover:text-[#FDF7DE] underline underline-offset-4 transition-colors cursor-pointer"
               >
-                {mode === 'book' ? 'Already booked? Verify code →' : '← Back to reservation'}
+                {mode === 'book' ? 'Already pre-ordered? Verify code →' : '← Back to pre-order'}
               </button>
             </div>
 
@@ -242,10 +244,10 @@ export function ReservationSection({
                     />
                     <div>
                       <p className="text-xs font-semibold text-[#D4A017] tracking-wide uppercase">
-                        Pre-Booking Confirmed
+                        Pre-Order Confirmed
                       </p>
                       <h4 className="font-serif-display text-2xl font-bold text-[#FDF7DE] mt-0.5">
-                        We look forward to welcoming you, {confirmedReservation.name}
+                        We are preparing your feast, {confirmedReservation.name}
                       </h4>
                     </div>
                   </div>
@@ -253,7 +255,7 @@ export function ReservationSection({
                   <div className="mt-6 p-5 border border-[#D4A017]/40 bg-[#132A19]">
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#FDF7DE]/15">
                       <span className="text-xs text-[#FDF7DE]/70">
-                        Pre-Booking Reference Code
+                        Pre-Order Reference Code
                       </span>
                       <span className="font-mono text-base font-bold text-[#D4A017] tracking-wider tabular-nums">
                         {confirmedReservation.confirmationCode}
@@ -268,16 +270,16 @@ export function ReservationSection({
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#FDF7DE]/60">Time Session</dt>
+                        <dt className="text-xs text-[#FDF7DE]/60">Dispatch Slot</dt>
                         <dd className="font-semibold text-[#FDF7DE] tabular-nums mt-0.5">
                           {confirmedReservation.time}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-[#FDF7DE]/60">Party Size</dt>
+                        <dt className="text-xs text-[#FDF7DE]/60">Servings</dt>
                         <dd className="font-semibold text-[#FDF7DE] tabular-nums mt-0.5">
                           {confirmedReservation.guests}{' '}
-                          {confirmedReservation.guests === 1 ? 'Guest' : 'Guests'}
+                          {confirmedReservation.guests === 1 ? 'Serving' : 'Servings'}
                         </dd>
                       </div>
                       <div>
@@ -288,7 +290,7 @@ export function ReservationSection({
                       </div>
                       {confirmedReservation.specialRequests && (
                         <div className="sm:col-span-2">
-                          <dt className="text-xs text-[#FDF7DE]/60">Notes</dt>
+                          <dt className="text-xs text-[#FDF7DE]/60">Delivery &amp; Kitchen Notes</dt>
                           <dd className="text-[#FDF7DE]/90 mt-0.5">
                             {confirmedReservation.specialRequests}
                           </dd>
@@ -303,7 +305,7 @@ export function ReservationSection({
                       onClick={resetForNewBooking}
                       className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold bg-[#8E702E] hover:bg-[#A68336] text-[#FDF7DE] transition-colors cursor-pointer"
                     >
-                      <span>New Reservation</span>
+                      <span>New Pre-Order</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                     <button
@@ -404,7 +406,7 @@ export function ReservationSection({
                         htmlFor="res-date"
                         className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                       >
-                        Select Date *
+                        Delivery / Pickup Date *
                       </label>
                       <input
                         id="res-date"
@@ -426,7 +428,7 @@ export function ReservationSection({
                         htmlFor="res-time"
                         className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                       >
-                        Session Time *
+                        Dispatch Slot *
                       </label>
                       <select
                         id="res-time"
@@ -450,7 +452,7 @@ export function ReservationSection({
                         htmlFor="res-guests"
                         className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                       >
-                        Guests *
+                        Servings *
                       </label>
                       <select
                         id="res-guests"
@@ -464,7 +466,7 @@ export function ReservationSection({
                             value={String(num)}
                             className="bg-[#1A3923] text-[#FDF7DE]"
                           >
-                            {num} {num === 1 ? 'Guest' : 'Guests'}
+                            {num} {num === 1 ? 'Serving' : 'Servings'}
                           </option>
                         ))}
                       </select>
@@ -480,7 +482,7 @@ export function ReservationSection({
                       htmlFor="res-requests"
                       className="block text-xs font-medium text-[#FDF7DE]/85 mb-1.5"
                     >
-                      Notes
+                      Delivery Address &amp; Kitchen Notes
                     </label>
                     <textarea
                       id="res-requests"
@@ -488,7 +490,7 @@ export function ReservationSection({
                       maxLength={500}
                       value={specialRequests}
                       onChange={(e) => setSpecialRequests(e.target.value)}
-                      placeholder="Courtyard seating, mild spice for elders, or pre-booked dishes..."
+                      placeholder="Delivery address or pickup, mild spice for elders, or pre-ordered dishes..."
                       className="w-full pb-2 bg-transparent border-b border-[#FDF7DE]/30 text-[#FDF7DE] placeholder:text-[#FDF7DE]/35 text-sm resize-none focus:outline-none focus:border-[#D4A017] transition-colors"
                     />
                   </div>
@@ -500,7 +502,7 @@ export function ReservationSection({
                       disabled={submitting}
                       className="inline-flex items-center justify-center gap-2.5 px-7 py-3 text-sm font-semibold bg-[#8E702E] hover:bg-[#A68336] text-[#FDF7DE] disabled:opacity-60 transition-colors whitespace-nowrap cursor-pointer"
                     >
-                      <span>{submitting ? 'Confirming...' : 'Reserve Now'}</span>
+                      <span>{submitting ? 'Confirming...' : 'Confirm Pre-Order'}</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
 
@@ -513,7 +515,7 @@ export function ReservationSection({
             ) : (
               <div className="space-y-6">
                 <p className="text-sm text-[#FDF7DE]/75">
-                  Enter your pre-booking reference code to check your banana leaf table session.
+                  Enter your pre-order reference code to check your cloud kitchen dispatch slot.
                 </p>
                 <form onSubmit={handleLookup} className="flex flex-col sm:flex-row items-stretch sm:items-end gap-4">
                   <div className="flex-1">
@@ -538,7 +540,7 @@ export function ReservationSection({
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold bg-[#8E702E] hover:bg-[#A68336] text-[#FDF7DE] disabled:opacity-60 transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <Search className="w-4 h-4" aria-hidden="true" />
-                    <span>{lookupLoading ? 'Checking...' : 'Check Booking'}</span>
+                    <span>{lookupLoading ? 'Checking...' : 'Check Order'}</span>
                   </button>
                 </form>
 
@@ -558,7 +560,7 @@ export function ReservationSection({
                     </div>
                     <p className="mt-3 text-sm font-semibold text-[#FDF7DE]">
                       {lookupResult.name} · {lookupResult.guests}{' '}
-                      {lookupResult.guests === 1 ? 'Guest' : 'Guests'}
+                      {lookupResult.guests === 1 ? 'Serving' : 'Servings'}
                     </p>
                     <p className="mt-1 text-sm text-[#FDF7DE]/80 tabular-nums">
                       {lookupResult.date} at {lookupResult.time}

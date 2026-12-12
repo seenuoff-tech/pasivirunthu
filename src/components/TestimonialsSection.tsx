@@ -9,7 +9,7 @@ export function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="max-w-3xl mx-auto text-center">
           <p className="text-sm font-semibold text-[#D4A017] tracking-wide">
-            Voices at Our Table · விருந்தினர் கருத்துக்கள்
+            Voices at Our Table · <span className="font-tamil">விருந்தினர் கருத்துக்கள்</span>
           </p>
           <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#FDF7DE]">
             Stories from Recent Gatherings

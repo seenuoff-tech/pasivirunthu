@@ -24,7 +24,7 @@ export function TraditionalExperienceSection() {
         {/* Heading */}
         <RevealOnScroll className="max-w-3xl mx-auto text-center mt-4">
           <p className="text-sm font-semibold text-[#D4A017] tracking-wide">
-            The Virundhu Ritual · விருந்து உபசரிப்பு
+            The Virundhu Ritual · <span className="font-tamil">விருந்து உபசரிப்பு</span>
           </p>
           <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl lg:text-[3rem] font-bold text-[#FDF7DE]">
             Served the Traditional Way

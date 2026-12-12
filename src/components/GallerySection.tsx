@@ -53,7 +53,7 @@ export function GallerySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="max-w-3xl mx-auto text-center">
           <p className="text-sm font-semibold text-[#386641] tracking-wide">
-            Kitchen &amp; Courtyard · உணவுப் படத்தொகுப்பு
+            Kitchen &amp; Courtyard · <span className="font-tamil">உணவுப் படத்தொகுப்பு</span>
           </p>
           <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl lg:text-[3rem] font-bold text-[#18361E]">
             The Virundhu Gallery

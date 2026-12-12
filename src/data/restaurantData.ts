@@ -1,4 +1,6 @@
-export type DishCategory = 'all' | 'chicken' | 'mutton' | 'biryani' | 'seafood';
+import { DEFAULT_PRODUCTS } from './defaultProducts';
+
+export type DishCategory = 'all' | 'veg' | 'chicken' | 'biryani' | 'combo' | 'mutton' | 'seafood';
 
 export type DietaryType = 'non-veg' | 'egg' | 'veg';
 
@@ -82,6 +84,8 @@ export const RESTAURANT_INFO = {
   coordinates: '13.0338° N, 80.2687° E',
   mapsExternalUrl:
     'https://www.google.com/maps/search/?api=1&query=Luz+Church+Road+Mylapore+Chennai+600004',
+  instagramUrl:
+    'https://www.instagram.com/pasi.virunthu2026?cnvx=MTA3ZDVjNXpvanZ0bQ==',
 };
 
 export const IMAGES = {
@@ -97,162 +101,15 @@ export const IMAGES = {
   nattuKozhiBiryani: '/src/assets/images/dish_nattu_kozhi_biryani_1795168067026.jpg',
   prawnMasala: '/src/assets/images/dish_prawn_masala_1795168067227.jpg',
   eggKothuParotta: '/src/assets/images/dish_egg_kothu_parotta_1795168066406.jpg',
+  vegMushroomMasala: '/src/assets/images/dish_veg_mushroom_masala.jpg',
+  vegEnnaiKathirikkai: '/src/assets/images/dish_veg_ennai_kathirikkai.jpg',
+  vegVirundhuMeals: '/src/assets/images/south_indian_thali_plate.png',
+  vegFilterCoffee: '/src/assets/images/step_coffee.png',
   brassVessels: '/src/assets/images/experience_brass_vessels_1795168066792.jpg',
   diningAmbience: '/src/assets/images/gallery_dining_ambience_1795168064937.jpg',
 };
 
-export const SIGNATURE_DISHES: SignatureDish[] = [
-  {
-    id: 'chettinad-chicken-curry',
-    name: 'Chettinad Chicken Curry',
-    tamilName: 'செட்டிநாடு கோழி குழம்பு',
-    category: 'chicken',
-    dietary: 'non-veg',
-    priceInr: 340,
-    spiceLevel: 'Medium',
-    regionNote: 'Karaikudi Kitchen · Clay Pot',
-    description:
-      'Tender bone-in chicken simmered in a stone-ground paste of roasted coriander seeds, kalpasi, star anise, dried Guntur chillies, and shallots.',
-    image: IMAGES.chettinadChicken,
-    imageAlt: 'Chettinad Chicken Curry simmering in a dark clay pot with crisp curry leaves',
-    pairing: 'Best with flaky Bun Parotta or steamed Ponni rice',
-  },
-  {
-    id: 'mutton-chukka',
-    name: 'Mutton Chukka',
-    tamilName: 'மட்டன் சுக்கா',
-    category: 'mutton',
-    dietary: 'non-veg',
-    priceInr: 440,
-    spiceLevel: 'Fiery',
-    regionNote: 'Karaikudi Slow Roast · Brass Uruli',
-    description:
-      'Succulent boneless goat shoulder slow-braised and pan-roasted dry with caramelized pearl onions, crushed Tellicherry black pepper, and curry leaves.',
-    image: IMAGES.muttonChukka,
-    imageAlt: 'Karaikudi Mutton Chukka dry roast served on banana leaf in a hammered brass uruli',
-    pairing: 'Pairs with Rasam Sadam or Ceylon Parotta',
-  },
-  {
-    id: 'chicken-biryani',
-    name: 'Chicken Biryani',
-    tamilName: 'சீரக சம்பா கோழி பிரியாணி',
-    category: 'biryani',
-    dietary: 'non-veg',
-    priceInr: 360,
-    spiceLevel: 'Medium',
-    regionNote: 'Seeraga Samba · Copper Handi',
-    description:
-      'Aromatic short-grain seeraga samba rice layered with marinated chicken, fresh mint, cold-pressed gingelly oil, and farm ghee, finished on wood embers.',
-    image: IMAGES.chickenBiryani,
-    imageAlt: 'Traditional Tamil Nadu Seeraga Samba Chicken Biryani in a copper handi with raita',
-    pairing: 'Served with smoked brinjal thokku & onion pachadi',
-  },
-  {
-    id: 'mutton-biryani',
-    name: 'Mutton Biryani',
-    tamilName: 'திண்டுக்கல் மட்டன் பிரியாணி',
-    category: 'biryani',
-    dietary: 'non-veg',
-    priceInr: 460,
-    spiceLevel: 'Medium',
-    regionNote: 'Dindigul Dum Style · Banana Leaf',
-    description:
-      'Prime young goat cuts cooked down with freshly ground green chillies, curd, and whole spices until every grain of seeraga samba absorbs the rich stock.',
-    image: IMAGES.muttonBiryani,
-    imageAlt: 'Dindigul Mutton Biryani served on a fresh banana leaf with brass katori sides',
-    pairing: 'Includes Ennai Kathirikkai & chilled curd pachadi',
-  },
-  {
-    id: 'country-chicken-curry',
-    name: 'Country Chicken Curry',
-    tamilName: 'நாட்டுக்கோழி குழம்பு',
-    category: 'chicken',
-    dietary: 'non-veg',
-    priceInr: 390,
-    spiceLevel: 'Medium',
-    regionNote: 'Earthenware Pot · Home Style',
-    description:
-      'Free-range country chicken slow-cooked in a rustic mud pot with cold-pressed sesame oil, whole garlic cloves, fennel, and fragrant home-roasted turmeric.',
-    image: IMAGES.countryChicken,
-    imageAlt: 'Country Chicken Curry in a black earthenware mud pot with whole garlic cloves',
-    pairing: 'Traditional favourite over hot steamed rice or Idiyappam',
-  },
-  {
-    id: 'pepper-chicken',
-    name: 'Pepper Chicken',
-    tamilName: 'மிளகு கோழி வறுவல்',
-    category: 'chicken',
-    dietary: 'non-veg',
-    priceInr: 330,
-    spiceLevel: 'Fiery',
-    regionNote: 'Cast-Iron Tawa · Tellicherry Pepper',
-    description:
-      'Pan-seared chicken morsels glazed in freshly cracked Tellicherry black peppercorns, roasted cumin, crushed garlic, and golden pearl shallots.',
-    image: IMAGES.pepperChicken,
-    imageAlt: 'Milagu Kozhi Varuval Pepper Chicken Fry in a cast-iron skillet',
-    pairing: 'Ideal starter before biryani or with Dosai',
-  },
-  {
-    id: 'fish-fry',
-    name: 'Fish Fry',
-    tamilName: 'வஞ்சரம் மீன் வறுவல்',
-    category: 'seafood',
-    dietary: 'non-veg',
-    priceInr: 420,
-    spiceLevel: 'Medium',
-    regionNote: 'Rameswaram Coast · Iron Tawa',
-    description:
-      'Thick-cut coastal seer fish (Vanjaram) steaks marinated overnight in turmeric, red chilli, shallots, and tamarind, seared crisp on seasoned cast iron.',
-    image: IMAGES.fishFry,
-    imageAlt: 'Two crisp tawa-seared Vanjaram fish steaks on banana leaf with lime wedges',
-    pairing: 'Finished with fresh lime & pickled pearl onions',
-  },
-  {
-    id: 'nattu-kozhi-biryani',
-    name: 'Nattu Kozhi Biryani',
-    tamilName: 'நாட்டுக்கோழி பிரியாணி',
-    category: 'biryani',
-    dietary: 'non-veg',
-    priceInr: 410,
-    spiceLevel: 'Medium',
-    regionNote: 'Kongu Heritage · Brass Degchi',
-    description:
-      'Heritage country chicken simmered with shallots, stone-ground spices, and short-grain seeraga samba rice, crowned with ghee-roasted cashews.',
-    image: IMAGES.nattuKozhiBiryani,
-    imageAlt: 'Nattu Kozhi Biryani garnished with roasted cashews in an antique brass degchi',
-    pairing: 'Served with country chicken salna & raita',
-  },
-  {
-    id: 'prawn-masala',
-    name: 'Prawn Masala',
-    tamilName: 'இறால் தொக்கு',
-    category: 'seafood',
-    dietary: 'non-veg',
-    priceInr: 480,
-    spiceLevel: 'Medium',
-    regionNote: 'Coastal Thokku · Brass Bowl',
-    description:
-      'Plump coastal tiger prawns folded into a slow-reduced tomato and shallot thokku tempered with mustard seeds, fenugreek, and fresh curry leaves.',
-    image: IMAGES.prawnMasala,
-    imageAlt: 'Eral Thokku Prawn Masala served in a shallow antique brass bowl on banana leaf',
-    pairing: 'Magnificent with Kal Dosai or steamed rice',
-  },
-  {
-    id: 'egg-kothu-parotta',
-    name: 'Egg Kothu Parotta',
-    tamilName: 'முட்டை கொத்து பரோட்டா',
-    category: 'chicken',
-    dietary: 'egg',
-    priceInr: 240,
-    spiceLevel: 'Medium',
-    regionNote: 'Madurai Griddle · Evening Classic',
-    description:
-      'Hand-flaked layered parotta rhythmically minced on a hot iron griddle with farm eggs, sautéed shallots, curry leaves, and rich chicken salna.',
-    image: IMAGES.eggKothuParotta,
-    imageAlt: 'Steaming hot Egg Kothu Parotta served on a green banana leaf with chicken salna',
-    pairing: 'Served with traditional Chettinad salna & onion raita',
-  },
-];
+export const SIGNATURE_DISHES: SignatureDish[] = DEFAULT_PRODUCTS;
 
 export const EXPERIENCE_PILLARS: ExperiencePillar[] = [
   {

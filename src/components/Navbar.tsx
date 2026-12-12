@@ -60,8 +60,8 @@ export function Navbar() {
             <div className="flex items-center gap-3 shrink-0">
               <a
                 href="#reservation"
-                title="Pre-Book Your Table"
-                aria-label="Pre-Book Your Table"
+                title="Pre-Order Your Feast"
+                aria-label="Pre-Order Your Feast"
                 className="relative inline-flex items-center justify-center w-9 h-9 rounded-full text-[#18361E] hover:bg-[#18361E]/10 transition-colors focus-visible:outline-2 focus-visible:outline-[#386641]"
               >
                 <CalendarCheck className="w-[18px] h-[18px]" />
@@ -74,7 +74,7 @@ export function Navbar() {
               <a
                 href="#reservation"
                 title={RESTAURANT_INFO.brandName}
-                aria-label="Go to table reservation"
+                aria-label="Go to pre-order booking"
                 className="inline-flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#386641]"
               >
                 <BrandEmblem className="w-8 h-8 sm:w-9 sm:h-9" />

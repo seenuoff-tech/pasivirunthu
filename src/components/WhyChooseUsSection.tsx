@@ -9,7 +9,7 @@ export function WhyChooseUsSection() {
         <RevealOnScroll className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#D4A017]/55">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#386641] tracking-wide">
-              Our Promise · நம்பிக்கை மற்றும் தரம்
+              Our Promise · <span className="font-tamil">நம்பிக்கை மற்றும் தரம்</span>
             </p>
             <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#18361E]">
               Why Families Return to Pasi Virundhu

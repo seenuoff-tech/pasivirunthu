@@ -3,45 +3,43 @@ import { ChevronRight } from 'lucide-react';
 import { SIGNATURE_DISHES, type SignatureDish } from '../data/restaurantData';
 import { DietaryMark, SafeImage } from './OrnamentalMotifs';
 
-type HeroFilterId = 'all' | 'biryani' | 'chicken' | 'mutton' | 'seafood';
+type HeroFilterId = 'all' | 'non-veg' | 'veg' | 'biryani' | 'combos';
 
 const HERO_FILTERS: { id: HeroFilterId; label: string }[] = [
-  { id: 'all', label: 'All Feast' },
+  { id: 'all', label: 'All Menu' },
+  { id: 'non-veg', label: 'Non-Veg' },
+  { id: 'veg', label: 'Veg' },
   { id: 'biryani', label: 'Biryani' },
-  { id: 'chicken', label: 'Chicken' },
-  { id: 'mutton', label: 'Mutton' },
-  { id: 'seafood', label: 'Seafood' },
+  { id: 'combos', label: 'Sides & Combos' },
 ];
 
-function filterHeroDishes(filter: HeroFilterId): SignatureDish[] {
-  switch (filter) {
-    case 'biryani':
-      return SIGNATURE_DISHES.filter((d) => d.category === 'biryani');
-    case 'chicken':
-      return SIGNATURE_DISHES.filter((d) => d.category === 'chicken');
-    case 'mutton':
-      return SIGNATURE_DISHES.filter(
-        (d) => d.category === 'mutton' || d.id.includes('mutton')
-      );
-    case 'seafood':
-      return SIGNATURE_DISHES.filter((d) => d.category === 'seafood');
-    default:
-      return SIGNATURE_DISHES;
-  }
-}
-
 export function HeroCarousel({
+  dishes: sourceDishes = SIGNATURE_DISHES,
   onSelectDishForReservation,
 }: {
+  dishes?: SignatureDish[];
   onSelectDishForReservation?: (dishName: string) => void;
 }) {
   const [activeFilter, setActiveFilter] = useState<HeroFilterId>('all');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  const dishes = useMemo(() => filterHeroDishes(activeFilter), [activeFilter]);
+  const dishes = useMemo(() => {
+    switch (activeFilter) {
+      case 'veg':
+        return sourceDishes.filter((d) => d.dietary === 'veg');
+      case 'non-veg':
+        return sourceDishes.filter((d) => d.dietary !== 'veg');
+      case 'biryani':
+        return sourceDishes.filter((d) => d.category === 'biryani');
+      case 'combos':
+        return sourceDishes.filter((d) => d.category === 'chicken' || d.category === 'combo');
+      default:
+        return sourceDishes;
+    }
+  }, [activeFilter, sourceDishes]);
   const safeIndex = selectedIndex < dishes.length ? selectedIndex : 0;
-  const activeDish = dishes[safeIndex] ?? SIGNATURE_DISHES[0];
+  const activeDish = dishes[safeIndex] ?? sourceDishes[0] ?? SIGNATURE_DISHES[0];
 
   const handleFilterChange = (nextFilter: HeroFilterId) => {
     setActiveFilter(nextFilter);
@@ -94,7 +92,7 @@ export function HeroCarousel({
           {/* Far-Left Vertical Category Sidebar (Desktop & Tablet) */}
           <aside
             aria-label="Filter featured Indian dishes"
-            className="hidden md:flex flex-col items-center justify-center gap-7 pt-24 pb-24 w-9 shrink-0 select-none"
+            className="hidden md:flex flex-col items-center justify-center gap-4 pt-20 pb-16 w-9 shrink-0 select-none"
           >
             {HERO_FILTERS.map((item) => {
               const isActive = activeFilter === item.id;
@@ -174,7 +172,7 @@ export function HeroCarousel({
                       ₹{activeDish.priceInr}
                     </p>
                     <p className="mt-1 text-xs font-medium text-[#18361E]/65">
-                      Served on Banana Leaf
+                      Packed Fresh with Banana Leaf
                     </p>
                   </div>
 
@@ -184,7 +182,7 @@ export function HeroCarousel({
                       onClick={handlePreBook}
                       className="px-7 py-3.5 text-xs sm:text-sm font-bold tracking-widest uppercase bg-[#18361E] hover:bg-[#386641] text-[#FDF7DE] border border-[#D4A017]/75 rounded-sm shadow-md transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#386641]"
                     >
-                      Pre-Book Now
+                      Pre-Order Now
                     </button>
 
                     <a

@@ -6,11 +6,11 @@ import savourImg from '../assets/images/step_savour.png';
 import coffeeImg from '../assets/images/step_coffee.png';
 
 const STEPS = [
-  { title: 'You Are Welcomed', text: 'A seat, a smile and warm water from a brass tumbler.', img: welcomeImg, tamil: 'வரவேற்பு' },
-  { title: 'The Leaf Is Placed', text: 'A fresh banana leaf, placed with respect.', img: leafImg, tamil: 'இலை' },
-  { title: 'The Meal Begins', text: 'Served in order. Just as it should be.', img: mealImg, tamil: 'பரிமாறல்' },
-  { title: 'You Savour', text: 'Each bite is balance. Each flavour, harmony.', img: savourImg, tamil: 'சுவை' },
-  { title: 'We Close With Gratitude', text: 'A filter coffee, and a heartfelt thank you.', img: coffeeImg, tamil: 'நன்றி' },
+  { title: 'Pre-Order Your Batch', text: 'You book your slot. We roast fresh whole spices just for your order.', img: welcomeImg, tamil: 'முன்பதிவு' },
+  { title: 'Fresh Leaf Packed', text: 'A freshly cut, washed banana leaf is folded into every parcel.', img: leafImg, tamil: 'வாழை இலை' },
+  { title: 'Cooked In Clay Pots', text: 'Slow-simmered to order, sealed hot in spill-proof eco-containers.', img: mealImg, tamil: 'சமையல்' },
+  { title: 'Delivered To Your Door', text: 'Unpack warm curries, biryani, and sides onto your leaf at home.', img: savourImg, tamil: 'விநியோகம்' },
+  { title: 'Savour With Family', text: 'Unhurried Chettinad flavour, finished with traditional filter coffee.', img: coffeeImg, tamil: 'விருந்து' },
 ];
 
 /** Kolam-style border strip used on the section edges */
@@ -65,11 +65,11 @@ export function DiningRitualSection() {
             <path d="M0 5 Q5 0 10 5 T20 5 T30 5 T40 5 T50 5 T60 5 T70 5 T80 5 T90 5 T100 5 T110 5 T120 5" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
           <p className="mt-5 text-sm leading-relaxed text-[#F3E6CF]/85">
-            It's not just a meal.
+            From our cloud kitchen to your home.
             <br />
-            It's a sequence of moments, passed down for generations.
+            Crafted fresh to order, packed with tradition.
           </p>
-          <p className="mt-3 font-tamil text-xs text-[#D4A017]/80">விருந்தோம்பல் — நம் மரபு</p>
+          <p className="mt-3 font-tamil text-xs text-[#D4A017]/80">இல்லம் தேடும் விருந்து — நம் மரபு</p>
         </RevealOnScroll>
 
         {/* Steps */}

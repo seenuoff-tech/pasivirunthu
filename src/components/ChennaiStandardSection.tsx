@@ -8,25 +8,25 @@ import plant from '../assets/images/icon_plant_bowl.png';
 const PILLARS = [
   {
     title: ['Rooted in', 'Chennai'],
-    text: "From Mylapore's temple streets, a humble kitchen kindled a legacy that would feed the soul of a city.",
+    text: "From Mylapore's temple streets, a humble cloud kitchen kindled a legacy that feeds homes across the city.",
     icon: gopuram,
     alt: 'Line drawing of a Chennai temple gopuram',
   },
   {
-    title: ['Hospitality', 'as a Ritual'],
-    text: 'Warmth, humility and care are not trained. They are practised.',
+    title: ['Hospitality', 'in Every Parcel'],
+    text: 'Warmth, hygiene and care are packed into every batch we cook to order.',
     icon: vanakkam,
     alt: 'Hands joined in vanakkam',
   },
   {
-    title: ['Ritualistic Banana', 'Leaf Service'],
-    text: 'Every leaf placed with respect. Every item served in order. Every time.',
+    title: ['Ritualistic Banana', 'Leaf Packing'],
+    text: 'Every fresh leaf tucked with respect. Every dish portioned in order. Every time.',
     icon: leaf,
     alt: 'Banana leaf with serving ladle',
   },
   {
     title: ['Sustainable', 'by Choice'],
-    text: 'Eco-friendly packaging and responsible practices in every meal we serve.',
+    text: 'Eco-friendly, food-grade packaging and responsible practices in every meal we deliver.',
     icon: plant,
     alt: 'Curry leaf plant in a brass bowl',
   },

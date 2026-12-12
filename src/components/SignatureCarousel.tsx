@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import bgImage from '../assets/images/carousel_dark_wood_bg.png';
-import { SIGNATURE_DISHES } from '../data/restaurantData';
+import { SIGNATURE_DISHES, type SignatureDish } from '../data/restaurantData';
 import { SafeImage } from './OrnamentalMotifs';
 
 function useVisibleCount() {
@@ -16,26 +16,28 @@ function useVisibleCount() {
   return count;
 }
 
-export function SignatureCarousel() {
-  const total = SIGNATURE_DISHES.length;
+export function SignatureCarousel({ dishes = SIGNATURE_DISHES }: { dishes?: SignatureDish[] }) {
+  const items = dishes.length > 0 ? dishes : SIGNATURE_DISHES;
+  const total = items.length;
   const visible = useVisibleCount();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const safeIndex = index < total ? index : 0;
   const next = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
   const prev = () => setIndex((i) => (i - 1 + total) % total);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || total <= 1) return;
     const t = setInterval(next, 3500);
     return () => clearInterval(t);
-  }, [paused, next]);
+  }, [paused, next, total]);
 
   const scrollToMenu = () =>
     document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
 
   // Duplicate list so sliding wraps seamlessly
-  const loop = [...SIGNATURE_DISHES, ...SIGNATURE_DISHES];
+  const loop = [...items, ...items];
 
   return (
     <section
@@ -57,14 +59,14 @@ export function SignatureCarousel() {
         {/* Dots + counter */}
         <div className="flex items-center justify-end gap-4 mb-5">
           <div className="hidden sm:flex items-center gap-2.5">
-            {SIGNATURE_DISHES.map((d, i) => (
+            {items.map((d, i) => (
               <button
                 key={d.id}
                 type="button"
                 aria-label={`Go to ${d.name}`}
                 onClick={() => setIndex(i)}
                 className={`rounded-full transition-all cursor-pointer ${
-                  i === index
+                  i === safeIndex
                     ? 'w-2.5 h-2.5 ring-1 ring-[#E8D5A8] ring-offset-2 ring-offset-transparent bg-[#E8D5A8]'
                     : 'w-1.5 h-1.5 bg-[#E8D5A8]/50 hover:bg-[#E8D5A8]'
                 }`}
@@ -72,7 +74,7 @@ export function SignatureCarousel() {
             ))}
           </div>
           <p className="font-serif-display text-sm text-[#E8D5A8]/70 tabular-nums">
-            <span className="text-[#F5E6C4] font-semibold">{index + 1}</span> / {total}
+            <span className="text-[#F5E6C4] font-semibold">{safeIndex + 1}</span> / {total}
           </p>
         </div>
 
@@ -123,7 +125,7 @@ export function SignatureCarousel() {
           <div className="lg:col-span-9 overflow-hidden">
             <div
               className="flex transition-transform duration-700 ease-[cubic-bezier(.22,.8,.3,1)]"
-              style={{ transform: `translateX(-${(index * 100) / visible}%)` }}
+              style={{ transform: `translateX(-${(safeIndex * 100) / visible}%)` }}
             >
               {loop.map((dish, i) => (
                 <div

@@ -57,7 +57,7 @@ export function NewsletterSection() {
               <div className="flex items-center gap-2.5 mb-1.5">
                 <IndianBananaLeafAccent className="w-12 h-5 shrink-0" />
                 <p className="text-xs font-semibold text-[#D4A017] tracking-wide">
-                  Seasonal Leaf Dispatch · பருவகால உணவு அறிவிப்பு
+                  Seasonal Leaf Dispatch · <span className="font-tamil">பருவகால உணவு அறிவிப்பு</span>
                 </p>
               </div>
               <h2 className="font-serif-display text-2xl sm:text-[1.75rem] font-bold text-[#FDF7DE] leading-snug">

@@ -1,68 +1,32 @@
 import { useState } from 'react';
-import { Utensils } from 'lucide-react';
+import bananaLeafAnimated from '../assets/images/bananaleafanimated.png';
 import type { DietaryType, WhyChooseItem } from '../data/restaurantData';
 
 export function BrandEmblem({ className = 'w-10 h-10' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+    <img
+      src={bananaLeafAnimated}
+      alt=""
       aria-hidden="true"
-    >
-      {/* Leaf-shaped traditional outer crest */}
-      <path
-        d="M4 26C4 12.5 14.5 4 42 4C42 31.5 33.5 42 18 42C10.5 42 4 35.5 4 26Z"
-        fill="#18361E"
-        stroke="#D4A017"
-        strokeWidth="1.75"
-      />
-      {/* Inner banana leaf */}
-      <path
-        d="M9 28C10.5 17.5 19.5 10.5 36.5 9.5C35.5 24 27.5 33.5 16 34.5C12.5 34.8 9.8 32 9 28Z"
-        fill="#386641"
-        stroke="#D4A017"
-        strokeWidth="1"
-      />
-      {/* Central midrib & lateral veins */}
-      <path d="M11 31.5C18.5 24 26.5 16.5 35 10.5" stroke="#FDF7DE" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M17.5 25L16 19.2" stroke="#FDF7DE" strokeOpacity="0.8" strokeWidth="0.95" strokeLinecap="round" />
-      <path d="M23.5 19.8L22 14.2" stroke="#FDF7DE" strokeOpacity="0.8" strokeWidth="0.95" strokeLinecap="round" />
-      <path d="M20.5 22.8L26.5 24" stroke="#FDF7DE" strokeOpacity="0.8" strokeWidth="0.95" strokeLinecap="round" />
-      <path d="M26 17.8L31.5 19" stroke="#FDF7DE" strokeOpacity="0.8" strokeWidth="0.95" strokeLinecap="round" />
-    </svg>
+      className={`object-contain select-none drop-shadow-sm ${className}`}
+    />
   );
 }
 
 export function IndianBananaLeafAccent({
-  className = 'w-32 h-12',
+  className = 'w-24 h-14',
   flip = false,
 }: {
   className?: string;
   flip?: boolean;
 }) {
   return (
-    <svg
-      viewBox="0 0 180 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`${className} ${flip ? '-scale-x-100' : ''}`}
+    <img
+      src={bananaLeafAnimated}
+      alt=""
       aria-hidden="true"
-    >
-      <path
-        d="M6 34C18 33 30 33 42 32C66 14 114 8 172 30C122 54 70 52 42 34C30 34.5 18 35 6 34Z"
-        fill="#386641"
-        stroke="#D4A017"
-        strokeWidth="1.2"
-      />
-      <path d="M8 34C56 32.5 114 31 168 30" stroke="#FDF7DE" strokeOpacity="0.85" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M56 32.5L70 19M56 32.5L68 45" stroke="#FDF7DE" strokeOpacity="0.55" strokeWidth="0.9" strokeLinecap="round" />
-      <path d="M78 32L93 16M78 32L91 46" stroke="#FDF7DE" strokeOpacity="0.55" strokeWidth="0.9" strokeLinecap="round" />
-      <path d="M100 31.5L115 16M100 31.5L113 45" stroke="#FDF7DE" strokeOpacity="0.55" strokeWidth="0.9" strokeLinecap="round" />
-      <path d="M122 31L136 18M122 31L135 43" stroke="#FDF7DE" strokeOpacity="0.55" strokeWidth="0.9" strokeLinecap="round" />
-      <path d="M144 30.5L155 22M144 30.5L154 39" stroke="#FDF7DE" strokeOpacity="0.55" strokeWidth="0.9" strokeLinecap="round" />
-    </svg>
+      className={`object-contain select-none ${className} ${flip ? '-scale-x-100' : ''}`}
+    />
   );
 }
 
@@ -122,24 +86,23 @@ export function LeafDivider({ dark = false }: { dark?: boolean }) {
   return (
     <div className="flex items-center justify-center gap-3 my-3" aria-hidden="true">
       <span className={`h-px w-12 sm:w-24 ${lineColor}`} />
-      <svg width="92" height="26" viewBox="0 0 92 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Dual facing Indian banana leaves with central turmeric flower dot */}
-        <path
-          d="M42 13C34 5 18 4 4 13C18 22 34 21 42 13Z"
-          fill={dark ? '#D4A017' : '#386641'}
-          stroke={dark ? '#FDF7DE' : '#D4A017'}
-          strokeWidth="1"
+      <div className="flex items-center gap-1.5">
+        <img
+          src={bananaLeafAnimated}
+          alt=""
+          className="w-10 h-6 object-contain -scale-x-100 select-none"
         />
-        <path d="M7 13H39" stroke={dark ? '#18361E' : '#FDF7DE'} strokeOpacity="0.8" strokeWidth="1" strokeLinecap="round" />
-        <circle cx="46" cy="13" r="3.2" fill="#D4A017" stroke={dark ? '#FDF7DE' : '#18361E'} strokeWidth="1" />
-        <path
-          d="M50 13C58 5 74 4 88 13C74 22 58 21 50 13Z"
-          fill={dark ? '#D4A017' : '#386641'}
-          stroke={dark ? '#FDF7DE' : '#D4A017'}
-          strokeWidth="1"
+        <span
+          className={`w-2 h-2 rounded-full bg-[#D4A017] ring-1 ${
+            dark ? 'ring-[#FDF7DE]' : 'ring-[#18361E]'
+          }`}
         />
-        <path d="M53 13H85" stroke={dark ? '#18361E' : '#FDF7DE'} strokeOpacity="0.8" strokeWidth="1" strokeLinecap="round" />
-      </svg>
+        <img
+          src={bananaLeafAnimated}
+          alt=""
+          className="w-10 h-6 object-contain select-none"
+        />
+      </div>
       <span className={`h-px w-12 sm:w-24 ${lineColor}`} />
     </div>
   );
@@ -149,11 +112,11 @@ export function DietaryMark({ type }: { type: DietaryType }) {
   const isNonVeg = type === 'non-veg';
   const isEgg = type === 'egg';
   const borderClass = isNonVeg
-    ? 'border-[#18361E]'
+    ? 'border-[#9A2B1D]'
     : isEgg
       ? 'border-[#D4A017]'
-      : 'border-[#386641]';
-  const dotClass = isNonVeg ? 'bg-[#18361E]' : isEgg ? 'bg-[#D4A017]' : 'bg-[#386641]';
+      : 'border-[#15803D]';
+  const dotClass = isNonVeg ? 'bg-[#9A2B1D]' : isEgg ? 'bg-[#D4A017]' : 'bg-[#15803D]';
   const label = isNonVeg ? 'Non-Vegetarian' : isEgg ? 'Contains Egg' : 'Vegetarian';
 
   return (
@@ -259,15 +222,22 @@ export function SafeImage({
 }) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
+  if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#18361E] via-[#386641] to-[#D4A017] text-[#FDF7DE] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#18361E] via-[#234B2B] to-[#386641] text-[#FDF7DE] p-5 text-center border border-[#D4A017]/30 ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Utensils className="w-7 h-7 text-[#FDF7DE] mb-2" aria-hidden="true" />
-        <span className="font-serif-display text-sm font-medium">{title || alt}</span>
+        <img
+          src={bananaLeafAnimated}
+          alt=""
+          aria-hidden="true"
+          className="w-12 h-8 object-contain mb-2 select-none"
+        />
+        <span className="font-serif-display text-sm font-semibold leading-snug text-[#FDF7DE]">
+          {title || alt}
+        </span>
       </div>
     );
   }

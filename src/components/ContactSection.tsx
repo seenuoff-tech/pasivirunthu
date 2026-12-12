@@ -36,7 +36,7 @@ export function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="max-w-3xl mx-auto text-center">
           <p className="text-sm font-semibold text-[#386641] tracking-wide">
-            Visit &amp; Connect · தொடர்பு கொள்ள
+            Visit &amp; Connect · <span className="font-tamil">தொடர்பு கொள்ள</span>
           </p>
           <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#18361E]">
             Find Us in Historic Mylapore
@@ -130,7 +130,7 @@ export function ContactSection() {
                 <span>Follow our kitchen notes:</span>
                 <div className="flex items-center gap-4 font-semibold">
                   <a
-                    href="https://instagram.com"
+                    href={RESTAURANT_INFO.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-[#386641] underline underline-offset-4 decoration-[#D4A017]"

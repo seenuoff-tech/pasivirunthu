@@ -1,14 +1,14 @@
-import footerBg from '../assets/images/footerbg.jpg';
+import footerBg from '../assets/images/footer_traditional_bg.jpg';
 import { RESTAURANT_INFO } from '../data/restaurantData';
-import { BrandEmblem, IndianBananaLeafAccent } from './OrnamentalMotifs';
+import { BrandEmblem } from './OrnamentalMotifs';
 
-export function Footer() {
+export function Footer({ onOpenAdmin }: { onOpenAdmin?: () => void }) {
   const year = new Date().getFullYear();
 
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden text-[#18361E] border-t-2 border-[#D4A017]/70 bg-cover bg-center"
+      className="relative overflow-hidden text-[#18361E] border-t-2 border-[#D4A017]/70 bg-cover bg-bottom"
       style={{ backgroundImage: `url(${footerBg})` }}
     >
       {/* Subtle light parchment wash for crisp text readability while keeping artwork visible */}
@@ -30,13 +30,10 @@ export function Footer() {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-[#18361E]/90 font-medium max-w-md">
-              An authentic Tamil Nadu &amp; Chettinad non-vegetarian family restaurant dedicated to
-              stone-ground spices, slow-simmered earthenware curries, and pre-booking only Indian
-              banana leaf hospitality.
+              An authentic Tamil Nadu &amp; Chettinad vegetarian and non-vegetarian cloud kitchen
+              dedicated to stone-ground spices, slow-simmered earthenware curries, and pre-order
+              banana leaf feasts delivered fresh to your home.
             </p>
-            <div className="mt-5">
-              <IndianBananaLeafAccent className="w-28 h-10" />
-            </div>
           </div>
 
           {/* Navigation Column */}
@@ -59,8 +56,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#occasions" className="hover:text-[#9A2B1D] transition-colors">
+                  Home Functions
+                </a>
+              </li>
+              <li>
                 <a href="#reservation" className="hover:text-[#9A2B1D] transition-colors">
-                  Pre-Booking Only
+                  Pre-Order Only
                 </a>
               </li>
             </ul>
@@ -69,7 +71,7 @@ export function Footer() {
           {/* Contact Summary Column */}
           <div className="md:col-span-4">
             <h3 className="font-serif-display text-lg font-bold text-[#18361E]">
-              Courtyard &amp; Pre-Bookings
+              Cloud Kitchen &amp; Pre-Orders
             </h3>
             <div className="mt-4 space-y-2.5 text-sm font-medium text-[#18361E]/90">
               <p>
@@ -107,7 +109,7 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-6">
             <a
-              href="https://instagram.com"
+              href={RESTAURANT_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#9A2B1D] transition-colors"
@@ -123,7 +125,19 @@ export function Footer() {
               Facebook
             </a>
             <a href="#reservation" className="hover:text-[#9A2B1D] transition-colors">
-              Book a Table
+              Pre-Order Feast
+            </a>
+            <a
+              href="/admin"
+              onClick={(e) => {
+                if (onOpenAdmin) {
+                  e.preventDefault();
+                  onOpenAdmin();
+                }
+              }}
+              className="hover:text-[#9A2B1D] transition-colors"
+            >
+              Admin
             </a>
           </div>
         </div>
