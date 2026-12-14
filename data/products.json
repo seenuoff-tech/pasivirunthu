@@ -70,6 +70,20 @@
     "pairing": "Complete single meal combo — 4 chapathis + hearty chicken curry"
   },
   {
+    "id": "chicken-biryani-65-halwa-combo",
+    "name": "Chicken Biryani + Chicken 65 + Bread Halwa Combo",
+    "tamilName": "சிக்கன் பிரியாணி + சிக்கன் 65 + பிரெட் அல்வா காம்போ",
+    "category": "combo",
+    "dietary": "non-veg",
+    "priceInr": 249,
+    "spiceLevel": "Medium",
+    "regionNote": "Non-Veg Combo · Value Feast",
+    "description": "Complete Pasi Virundhu combo — aromatic Chicken Biryani paired with crispy spiced Chicken 65 and rich ghee Bread Halwa, packed with brinjal thokku & onion raita.",
+    "image": "/src/assets/images/celebratory_feast_catering.jpg",
+    "imageAlt": "Chicken Biryani, crispy Chicken 65, and golden Bread Halwa combo on banana leaf",
+    "pairing": "Complete meal combo with brinjal thokku & onion raita"
+  },
+  {
     "id": "coconut-milk-rice",
     "name": "Coconut Milk Rice",
     "tamilName": "தேங்காய் பால் சாதம்",
@@ -79,8 +93,8 @@
     "spiceLevel": "Mild",
     "regionNote": "Veg · Aromatic Classic",
     "description": "Silky steamed rice cooked gently in fresh first-press coconut milk, whole green cardamom, cloves, bay leaf, and crisp ghee-fried cashews.",
-    "image": "",
-    "imageAlt": "Traditional South Indian Coconut Milk Rice",
+    "image": "/src/assets/images/dish_coconut_milk_rice.jpg",
+    "imageAlt": "Traditional South Indian Coconut Milk Rice in a hammered brass bowl on banana leaf",
     "pairing": "Pairs delightfully with Cauliflower Pakoda or Chicken Curry"
   },
   {
@@ -93,8 +107,8 @@
     "spiceLevel": "Medium",
     "regionNote": "Veg · Crispy Snack",
     "description": "Crunchy spiced cauliflower florets coated in gram flour, rice flour, fennel, and ginger-garlic, fried golden with crisp curry leaves.",
-    "image": "",
-    "imageAlt": "Crispy South Indian Cauliflower Pakoda",
+    "image": "/src/assets/images/dish_cauliflower_pakoda.jpg",
+    "imageAlt": "Crispy South Indian Cauliflower Pakoda with fried curry leaves on banana leaf",
     "pairing": "Great crunchy companion for Coconut Milk Rice or Biryani"
   },
   {
@@ -107,8 +121,8 @@
     "spiceLevel": "Mild",
     "regionNote": "Veg · Signature Sweet",
     "description": "Rich, melt-in-the-mouth South Indian biryani-style Bread Halwa slow-cooked in pure ghee, milk, cardamom, and roasted cashews.",
-    "image": "",
-    "imageAlt": "Traditional South Indian ghee Bread Halwa garnished with cashews",
+    "image": "/src/assets/images/dish_bread_halwa.jpg",
+    "imageAlt": "Traditional South Indian ghee Bread Halwa garnished with cashews in brass katori",
     "pairing": "Essential sweet finish to any Pasi Virundhu biryani meal"
   }
 ]

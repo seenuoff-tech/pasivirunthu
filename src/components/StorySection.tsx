@@ -1,8 +1,4 @@
-import southIndianThaliPlate from '../assets/images/south_indian_thali_plate.png';
-import {
-  IndianBananaLeafAccent,
-  LeafDivider,
-} from './OrnamentalMotifs';
+import storyKitchenImg from '../assets/images/story_chettinad_kitchen_1795168066824.jpg';
 import { RevealOnScroll } from './RevealOnScroll';
 
 export function StorySection() {
@@ -10,17 +6,16 @@ export function StorySection() {
     <section id="our-story" className="py-16 sm:py-24 bg-transparent border-b border-[#386641]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Asymmetrical Left Column: Centered Rotating South Indian Banana Leaf Thali */}
+          {/* Left Column: Static Artisanal Chettinad Kitchen Photography */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <div className="relative w-[330px] h-[330px] sm:w-[430px] sm:h-[430px] lg:w-full lg:max-w-[490px] lg:h-auto lg:aspect-square flex items-center justify-center drop-shadow-[0_18px_28px_rgba(24,54,30,0.28)]">
+            <div className="relative w-full max-w-[460px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#D4A017]/60 shadow-[0_24px_50px_-16px_rgba(24,54,30,0.38)] bg-[#18361E]">
               <img
-                src={southIndianThaliPlate}
-                alt="Rotating South Indian banana leaf thali feast with traditional curries and rice"
-                className="w-full h-full object-contain origin-center animate-[spin_20s_linear_infinite] select-none"
+                src={storyKitchenImg}
+                alt="Hand-grinding whole Chettinad spices on granite stone beside simmering clay pots"
+                className="w-full h-full object-cover select-none"
               />
             </div>
-            <div className="mt-6 flex items-center justify-center gap-3 text-xs sm:text-sm text-[#18361E]/80">
-              <IndianBananaLeafAccent className="w-16 h-10 shrink-0" />
+            <div className="mt-5 flex items-center justify-center gap-2 text-xs sm:text-sm text-[#18361E]/80">
               <span>Traditional Vazhai Ilai Virundhu</span>
               <span className="text-[#386641] font-semibold whitespace-nowrap">· Karaikudi Tradition</span>
             </div>
@@ -35,10 +30,6 @@ export function StorySection() {
               <h2 className="mt-2 font-serif-display text-3xl sm:text-4xl lg:text-[3rem] font-bold leading-tight text-[#18361E]">
                 A Tradition Served on Every Leaf
               </h2>
-
-              <div className="mt-2 flex justify-start">
-                <LeafDivider />
-              </div>
             </RevealOnScroll>
 
             <div className="mt-4 space-y-5 text-base leading-[1.75] text-[#18361E]/90 max-w-2xl">

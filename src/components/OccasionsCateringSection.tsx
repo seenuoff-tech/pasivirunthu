@@ -1,7 +1,7 @@
 import { ArrowRight, Phone } from 'lucide-react';
 import celebratoryFeastImg from '../assets/images/celebratory_feast_catering.jpg';
 import { RESTAURANT_INFO } from '../data/restaurantData';
-import { LeafDivider, SafeImage } from './OrnamentalMotifs';
+import { SafeImage } from './OrnamentalMotifs';
 import { RevealOnScroll } from './RevealOnScroll';
 
 const OCCASION_PILLS = [
@@ -68,11 +68,7 @@ export function OccasionsCateringSection({
                   தரப்படும்!
                 </h2>
 
-                <div className="mt-3 flex justify-start">
-                  <LeafDivider />
-                </div>
-
-                <p className="mt-3 font-tamil text-base sm:text-lg leading-[1.85] text-[#18361E]/90 font-medium">
+                <p className="mt-4 font-tamil text-base sm:text-lg leading-[1.85] text-[#18361E]/90 font-medium">
                   திருமணம், காதுகுத்து, பிறந்தநாள், நிச்சயதார்த்தம் மற்றும் அனைத்து சுப
                   நிகழ்ச்சிகளுக்கும் பாரம்பரிய முறைப்படி அறுசுவை விருந்துகள் தயார் செய்து
                   தரப்படும்.

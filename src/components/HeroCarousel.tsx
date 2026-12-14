@@ -18,7 +18,7 @@ export function HeroCarousel({
   onSelectDishForReservation,
 }: {
   dishes?: SignatureDish[];
-  onSelectDishForReservation?: (dishName: string) => void;
+  onSelectDishForReservation?: (dishId: string) => void;
 }) {
   const [activeFilter, setActiveFilter] = useState<HeroFilterId>('all');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -71,7 +71,7 @@ export function HeroCarousel({
 
   const handlePreBook = () => {
     if (onSelectDishForReservation) {
-      onSelectDishForReservation(activeDish.name);
+      onSelectDishForReservation(activeDish.id);
     }
     const el = document.getElementById('reservation');
     if (el) {

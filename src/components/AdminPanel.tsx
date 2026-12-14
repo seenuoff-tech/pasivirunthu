@@ -21,6 +21,14 @@ import { BrandEmblem, DietaryMark, SafeImage } from './OrnamentalMotifs';
 
 type OrderStatus = 'confirmed' | 'preparing' | 'dispatched' | 'completed' | 'cancelled';
 
+interface OrderItemRecord {
+  id: string;
+  name: string;
+  priceInr: number;
+  quantity: number;
+  lineTotal: number;
+}
+
 interface AdminReservation {
   confirmationCode: string;
   name: string;
@@ -29,6 +37,9 @@ interface AdminReservation {
   guests: number;
   date: string;
   time: string;
+  deliveryAddress?: string;
+  items?: OrderItemRecord[];
+  totalAmount?: number;
   specialRequests: string;
   status: OrderStatus;
   createdAt: string;
@@ -714,6 +725,11 @@ export function AdminPanel({
                             <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#18361E] text-[#D4A017]">
                               {order.confirmationCode}
                             </span>
+                            {typeof order.totalAmount === 'number' && order.totalAmount > 0 && (
+                              <span className="font-serif-display text-sm font-bold px-2.5 py-0.5 rounded bg-[#9A2B1D] text-white tabular-nums">
+                                ₹{order.totalAmount}
+                              </span>
+                            )}
                             <span
                               className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusMeta.badgeClass}`}
                             >
@@ -736,19 +752,43 @@ export function AdminPanel({
                               <strong>Email:</strong> {order.email}
                             </span>
                             <span>
-                              <strong>Date:</strong> {order.date}
+                              <strong>Delivery Date:</strong> {order.date}
                             </span>
                             <span>
                               <strong>Slot:</strong> {order.time}
                             </span>
                             <span>
-                              <strong>Servings:</strong> {order.guests}
+                              <strong>Items / Servings:</strong> {order.guests}
                             </span>
                           </div>
 
+                          {order.items && order.items.length > 0 && (
+                            <div className="mt-2 rounded-lg bg-[#F7F3E6] border border-[#386641]/15 px-3.5 py-2.5 space-y-1">
+                              <p className="text-[11px] font-bold uppercase tracking-wider text-[#386641]">
+                                Ordered Items
+                              </p>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-xs sm:text-sm text-[#18361E] tabular-nums">
+                                {order.items.map((item) => (
+                                  <div key={item.id} className="flex items-center justify-between gap-2">
+                                    <span>
+                                      {item.name} × {item.quantity}
+                                    </span>
+                                    <span className="font-semibold">₹{item.lineTotal}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {order.deliveryAddress && (
+                            <p className="mt-2 text-xs sm:text-sm bg-[#FFF8E6] border border-[#D4A017]/40 rounded-lg px-3 py-2 text-[#18361E]">
+                              <strong>Delivery Address:</strong> {order.deliveryAddress}
+                            </p>
+                          )}
+
                           {order.specialRequests && (
                             <p className="mt-2 text-xs sm:text-sm bg-[#FDF7DE] border border-[#D4A017]/40 rounded-lg px-3 py-2 text-[#18361E]">
-                              <strong>Notes / Address:</strong> {order.specialRequests}
+                              <strong>Kitchen Notes:</strong> {order.specialRequests}
                             </p>
                           )}
                         </div>

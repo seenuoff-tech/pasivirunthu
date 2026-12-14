@@ -18,6 +18,14 @@ const VALID_CATEGORIES = ['veg', 'chicken', 'biryani', 'combo', 'mutton', 'seafo
 const VALID_DIETARY = ['non-veg', 'egg', 'veg'] as const;
 const VALID_SPICE = ['Mild', 'Medium', 'Fiery'] as const;
 
+interface OrderItemRecord {
+  id: string;
+  name: string;
+  priceInr: number;
+  quantity: number;
+  lineTotal: number;
+}
+
 interface ReservationRecord {
   confirmationCode: string;
   name: string;
@@ -26,6 +34,10 @@ interface ReservationRecord {
   guests: number;
   date: string;
   time: string;
+  deliveryAddress?: string;
+  orderMode?: 'delivery';
+  items?: OrderItemRecord[];
+  totalAmount?: number;
   specialRequests: string;
   status: OrderStatus;
   createdAt: string;
@@ -321,11 +333,37 @@ async function startServer(): Promise<void> {
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
     const email = typeof body.email === 'string' ? body.email.trim() : '';
-    const guestsNum = Number(body.guests);
     const date = typeof body.date === 'string' ? body.date.trim() : '';
     const time = typeof body.time === 'string' ? body.time.trim() : '';
+    const deliveryAddress =
+      typeof body.deliveryAddress === 'string' ? body.deliveryAddress.trim().slice(0, 300) : '';
     const specialRequests =
       typeof body.specialRequests === 'string' ? body.specialRequests.trim().slice(0, 500) : '';
+
+    const rawItems = Array.isArray(body.items) ? body.items : [];
+    const catalog = readProducts();
+    const catalogById = new Map(catalog.map((p) => [p.id, p]));
+    const resolvedItems: OrderItemRecord[] = [];
+    for (const raw of rawItems) {
+      if (!raw || typeof raw !== 'object') continue;
+      const itemId = typeof raw.id === 'string' ? raw.id.trim() : '';
+      const qty = Number(raw.quantity);
+      const product = catalogById.get(itemId);
+      if (product && Number.isInteger(qty) && qty >= 1 && qty <= 50) {
+        resolvedItems.push({
+          id: product.id,
+          name: product.name,
+          priceInr: product.priceInr,
+          quantity: qty,
+          lineTotal: product.priceInr * qty,
+        });
+      }
+    }
+
+    const totalQty = resolvedItems.reduce((sum, item) => sum + item.quantity, 0);
+    const totalAmount = resolvedItems.reduce((sum, item) => sum + item.lineTotal, 0);
+    const guestsNum =
+      resolvedItems.length > 0 ? totalQty : Number(body.guests || 1);
 
     const fieldErrors: Record<string, string> = {};
 
@@ -338,14 +376,17 @@ async function startServer(): Promise<void> {
     if (!isValidEmail(email)) {
       fieldErrors.email = 'Please enter a valid email address.';
     }
-    if (!Number.isInteger(guestsNum) || guestsNum < 1 || guestsNum > 20) {
-      fieldErrors.guests = 'Portions must be between 1 and 20 servings.';
+    if (resolvedItems.length === 0 && (!Number.isInteger(guestsNum) || guestsNum < 1 || guestsNum > 100)) {
+      fieldErrors.guests = 'Portions must be between 1 and 100 servings.';
     }
     if (!isValidDateString(date)) {
       fieldErrors.date = 'Please select today or a future date.';
     }
     if (!time) {
-      fieldErrors.time = 'Please choose a dispatch time slot.';
+      fieldErrors.time = 'Please choose a delivery time slot.';
+    }
+    if (resolvedItems.length > 0 && deliveryAddress.length < 6) {
+      fieldErrors.deliveryAddress = 'Please enter your delivery address (door no, street, area).';
     }
 
     if (Object.keys(fieldErrors).length > 0) {
@@ -368,6 +409,10 @@ async function startServer(): Promise<void> {
       guests: guestsNum,
       date,
       time,
+      deliveryAddress,
+      orderMode: 'delivery',
+      items: resolvedItems,
+      totalAmount,
       specialRequests,
       status: 'confirmed',
       createdAt: new Date().toISOString(),

@@ -1,16 +1,16 @@
 import { RevealOnScroll } from './RevealOnScroll';
 import welcomeImg from '../assets/images/step_welcome.png';
 import leafImg from '../assets/images/step_leaf.png';
-import mealImg from '../assets/images/hero_banana_leaf_feast_1795168067017.jpg';
-import savourImg from '../assets/images/step_savour.png';
-import coffeeImg from '../assets/images/step_coffee.png';
+import clayPotCurryImg from '../assets/images/dish_chettinad_chicken_1795168067061.jpg';
+import biryaniDoorImg from '../assets/images/dish_nattu_kozhi_biryani_1795168067026.jpg';
+import breadHalwaImg from '../assets/images/dish_bread_halwa.jpg';
 
 const STEPS = [
   { title: 'Pre-Order Your Batch', text: 'You book your slot. We roast fresh whole spices just for your order.', img: welcomeImg, tamil: 'முன்பதிவு' },
   { title: 'Fresh Leaf Packed', text: 'A freshly cut, washed banana leaf is folded into every parcel.', img: leafImg, tamil: 'வாழை இலை' },
-  { title: 'Cooked In Clay Pots', text: 'Slow-simmered to order, sealed hot in spill-proof eco-containers.', img: mealImg, tamil: 'சமையல்' },
-  { title: 'Delivered To Your Door', text: 'Unpack warm curries, biryani, and sides onto your leaf at home.', img: savourImg, tamil: 'விநியோகம்' },
-  { title: 'Savour With Family', text: 'Unhurried Chettinad flavour, finished with traditional filter coffee.', img: coffeeImg, tamil: 'விருந்து' },
+  { title: 'Cooked In Clay Pots', text: 'Slow-simmered to order, sealed hot in spill-proof eco-containers.', img: clayPotCurryImg, tamil: 'சமையல்' },
+  { title: 'Delivered To Your Door', text: 'Unpack warm biryani, chicken curry, and sides onto your leaf at home.', img: biryaniDoorImg, tamil: 'விநியோகம்' },
+  { title: 'Savour With Family', text: 'Unhurried Chettinad flavour, finished with ghee-rich Bread Halwa.', img: breadHalwaImg, tamil: 'விருந்து' },
 ];
 
 /** Kolam-style border strip used on the section edges */
