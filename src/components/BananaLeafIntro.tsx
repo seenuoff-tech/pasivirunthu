@@ -16,11 +16,11 @@ export function BananaLeafIntro({ onComplete }: { onComplete: () => void }) {
       return;
     }
 
-    const openTimer = setTimeout(() => setPhase('opening'), 750);
+    const openTimer = setTimeout(() => setPhase('opening'), 1500);
     const doneTimer = setTimeout(() => {
       setPhase('done');
       onComplete();
-    }, 2200);
+    }, 4500);
 
     return () => {
       clearTimeout(openTimer);
@@ -36,7 +36,7 @@ export function BananaLeafIntro({ onComplete }: { onComplete: () => void }) {
         key="banana-leaf-intro"
         initial={{ opacity: 1 }}
         animate={{ opacity: phase === 'opening' ? 0 : 1 }}
-        transition={{ duration: 0.5, delay: phase === 'opening' ? 0.9 : 0, ease: 'easeOut' }}
+        transition={{ duration: 0.9, delay: phase === 'opening' ? 2.1 : 0, ease: 'easeOut' }}
         className="fixed inset-0 z-50 pointer-events-auto overflow-hidden flex items-center justify-center"
         aria-label="Opening Pasi Virundhu banana leaf animation"
       >
@@ -44,7 +44,7 @@ export function BananaLeafIntro({ onComplete }: { onComplete: () => void }) {
         <motion.div
           initial={{ opacity: 1 }}
           animate={{ opacity: phase === 'opening' ? 0 : 1 }}
-          transition={{ duration: 0.95, delay: phase === 'opening' ? 0.2 : 0, ease: 'easeOut' }}
+          transition={{ duration: 1.8, delay: phase === 'opening' ? 0.6 : 0, ease: 'easeOut' }}
           className="absolute inset-0 bg-[#102615]"
         />
 
@@ -55,7 +55,7 @@ export function BananaLeafIntro({ onComplete }: { onComplete: () => void }) {
             opacity: phase === 'opening' ? [0.25, 0.9, 0] : 0.25,
             scale: phase === 'opening' ? 1.65 : 0.85,
           }}
-          transition={{ duration: 1.15, ease: 'easeOut' }}
+          transition={{ duration: 2.5, ease: 'easeOut' }}
           className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,160,23,0.5)_0%,rgba(253,247,222,0.16)_45%,transparent_75%)] pointer-events-none"
         />
 
@@ -67,7 +67,7 @@ export function BananaLeafIntro({ onComplete }: { onComplete: () => void }) {
               ? { x: '-110%', rotate: -14, scale: 1.1, opacity: 0.85 }
               : { x: '4%', rotate: 28, scale: 1.05 }
           }
-          transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 2.5, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: 'bottom left' }}
           className="absolute inset-y-[-14%] left-[-12%] w-[78%] sm:w-[68%] lg:w-[58%] flex items-center justify-center pointer-events-none drop-shadow-[0_24px_45px_rgba(0,0,0,0.6)]"
         >
@@ -87,7 +87,7 @@ export function BananaLeafIntro({ onComplete }: { onComplete: () => void }) {
               ? { x: '110%', rotate: 14, scale: 1.1, opacity: 0.85 }
               : { x: '-4%', rotate: -28, scale: 1.05 }
           }
-          transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 2.5, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: 'bottom right' }}
           className="absolute inset-y-[-14%] right-[-12%] w-[78%] sm:w-[68%] lg:w-[58%] flex items-center justify-center pointer-events-none drop-shadow-[0_24px_45px_rgba(0,0,0,0.6)]"
         >

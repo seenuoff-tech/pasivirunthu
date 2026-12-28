@@ -83,7 +83,7 @@ export function HeroSection() {
               <div className="relative w-full h-full min-h-[300px] sm:min-h-[420px] lg:min-h-[480px] overflow-hidden border-2 border-[#D4A017]/80 leaf-shape">
                 <SafeImage
                   src={IMAGES.heroFeast}
-                  alt="Authentic South Indian Chettinad non-vegetarian banana leaf meal with seeraga samba biryani, chicken curry, mutton chukka, and fried fish"
+                  alt="Authentic South Indian Chettinad non-vegetarian banana leaf meal with basmati biryani, chicken curry, mutton chukka, and fried fish"
                   title="Pasi Virundhu Banana Leaf Feast"
                   className="w-full h-full object-cover object-center"
                 />
@@ -95,7 +95,7 @@ export function HeroSection() {
                     Vazhai Ilai Virundhu · Advance Pre-Booking Dining
                   </p>
                   <p className="font-serif-display text-lg sm:text-xl font-semibold text-[#FDF7DE] mt-0.5">
-                    Seeraga Samba Dum Biryani, Karaikudi Curries &amp; Coastal Tawa Roasts
+                    Basmati Dum Biryani, Karaikudi Curries &amp; Coastal Tawa Roasts
                   </p>
                 </div>
               </div>

@@ -67,11 +67,18 @@ export function OccasionsCateringSection({
                   உங்கள் வீட்டு விசேஷங்களுக்கு, உங்கள் விருப்பத்திற்கேற்ப சுவையாக சமைத்துத்
                   தரப்படும்!
                 </h2>
+                <p className="mt-2 font-serif-display text-lg sm:text-xl font-semibold text-[#386641]">
+                  Deliciously cooked to your heart&apos;s desire for all your family celebrations!
+                </p>
 
                 <p className="mt-4 font-tamil text-base sm:text-lg leading-[1.85] text-[#18361E]/90 font-medium">
                   திருமணம், காதுகுத்து, பிறந்தநாள், நிச்சயதார்த்தம் மற்றும் அனைத்து சுப
                   நிகழ்ச்சிகளுக்கும் பாரம்பரிய முறைப்படி அறுசுவை விருந்துகள் தயார் செய்து
                   தரப்படும்.
+                </p>
+                <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#18361E]/80">
+                  Traditional six-taste feasts freshly prepared for weddings, ear-piercing
+                  ceremonies, birthdays, engagements, and all auspicious occasions.
                 </p>
 
                 {/* Auspicious Occasion Tags */}

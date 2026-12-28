@@ -42,16 +42,19 @@ export function StorySection() {
               </p>
 
               <p>
-                At Pasi Virundhu, our cloud kitchen preserves the unhurried rhythm of family
-                cooking. Because every meal is prepared fresh by advance pre-order, garden
-                vegetables, farm paneer, country chickens, and tender goat cuts are simmered slowly
-                in seasoned earthenware pots with cold-pressed sesame oil and crushed shallots,
-                allowing the spice paste to bind deeply.
+                <span className="font-semibold text-[#9A2B1D] bg-[#D4A017]/20 px-1.5 py-0.5 rounded">
+                  At Pasi Virundhu
+                </span>
+                , our cloud kitchen preserves the unhurried rhythm of family cooking. Because every
+                meal is prepared fresh by advance pre-order, garden vegetables, farm paneer, country
+                chickens, and tender goat cuts are simmered slowly in seasoned earthenware pots with
+                cold-pressed sesame oil and crushed shallots, allowing the spice paste to bind
+                deeply.
               </p>
 
               <p>
                 And when your order is packed, a freshly cut green Indian banana leaf travels
-                alongside every meal. As warm seeraga samba rice and rich gravies rest upon the
+                alongside every meal. As warm basmati rice and rich gravies rest upon the
                 leaf at your home table, the natural warmth unlocks a subtle botanical fragrance —
                 turning a midday lunch or Sunday family gathering into a true Tamil Nadu{' '}
                 <em>virundhu</em>.
@@ -63,9 +66,6 @@ export function StorySection() {
                 <p className="font-serif-display italic text-xl text-[#386641] leading-snug">
                   “We cook every pot as though elders and grandchildren are gathering around our
                   own family table at home.”
-                </p>
-                <p className="mt-2 text-xs text-[#18361E]/75">
-                  Chef Muthukumar &amp; Family · Cloud Kitchen Custodians
                 </p>
               </div>
               <div className="sm:border-l sm:border-[#386641]/30 sm:pl-6 flex flex-col justify-center">

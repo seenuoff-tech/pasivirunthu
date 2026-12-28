@@ -1,8 +1,9 @@
+import { Facebook, Instagram } from 'lucide-react';
 import footerBg from '../assets/images/footer_traditional_bg.jpg';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { BrandEmblem } from './OrnamentalMotifs';
 
-export function Footer({ onOpenAdmin }: { onOpenAdmin?: () => void }) {
+export function Footer({ onOpenAdmin: _onOpenAdmin }: { onOpenAdmin?: () => void }) {
   const year = new Date().getFullYear();
 
   return (
@@ -112,32 +113,24 @@ export function Footer({ onOpenAdmin }: { onOpenAdmin?: () => void }) {
               href={RESTAURANT_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Instagram"
+              title="Instagram"
               className="hover:text-[#9A2B1D] transition-colors"
             >
-              Instagram
+              <Instagram className="w-4 h-4" />
             </a>
             <a
               href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Facebook"
+              title="Facebook"
               className="hover:text-[#9A2B1D] transition-colors"
             >
-              Facebook
+              <Facebook className="w-4 h-4" />
             </a>
             <a href="#reservation" className="hover:text-[#9A2B1D] transition-colors">
               Pre-Order Feast
-            </a>
-            <a
-              href="/admin"
-              onClick={(e) => {
-                if (onOpenAdmin) {
-                  e.preventDefault();
-                  onOpenAdmin();
-                }
-              }}
-              className="hover:text-[#9A2B1D] transition-colors"
-            >
-              Admin
             </a>
           </div>
         </div>

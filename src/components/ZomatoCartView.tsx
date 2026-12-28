@@ -163,7 +163,10 @@ export function ZomatoCartView({
   const totals = useMemo(() => {
     const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
     const amount = cartItems.reduce((sum, item) => sum + item.lineTotal, 0);
-    return { count, amount };
+    const tax = Math.round(amount * 0.05);
+    const deliveryFee = amount > 0 ? 40 : 0;
+    const grandTotal = amount + tax + deliveryFee;
+    return { count, amount, tax, deliveryFee, grandTotal };
   }, [cartItems]);
 
   if (!open) return null;
@@ -559,10 +562,18 @@ export function ZomatoCartView({
                     <span>Item Total</span>
                     <span className="font-medium text-gray-900">₹{totals.amount}</span>
                   </div>
+                  <div className="flex justify-between text-gray-600 tabular-nums">
+                    <span>Taxes &amp; GST (5%)</span>
+                    <span className="font-medium text-gray-900">₹{totals.tax}</span>
+                  </div>
+                  <div className="flex justify-between text-gray-600 tabular-nums">
+                    <span>Delivery Fee</span>
+                    <span className="font-medium text-gray-900">₹{totals.deliveryFee}</span>
+                  </div>
                   <div className="flex justify-between text-gray-600">
                     <span className="inline-flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                      Fresh Banana Leaf &amp; Eco Packing
+                      Eco-Friendly Packing
                     </span>
                     <span className="font-semibold text-emerald-700">FREE</span>
                   </div>
@@ -570,7 +581,7 @@ export function ZomatoCartView({
 
                 <div className="pt-2.5 border-t border-dashed border-gray-200 flex justify-between items-center font-bold text-base text-gray-900 tabular-nums">
                   <span>Grand Total</span>
-                  <span>₹{totals.amount}</span>
+                  <span>₹{totals.grandTotal}</span>
                 </div>
               </div>
 
@@ -673,7 +684,7 @@ export function ZomatoCartView({
           <div className="max-w-2xl mx-auto flex items-center justify-between gap-4">
             <div>
               <p className="text-lg font-extrabold text-gray-900 tabular-nums leading-tight">
-                ₹{totals.amount}
+                ₹{totals.grandTotal}
               </p>
               <p className="text-[11px] font-semibold text-gray-500">
                 {totals.count} {totals.count === 1 ? 'item' : 'items'} · Pay on delivery / UPI

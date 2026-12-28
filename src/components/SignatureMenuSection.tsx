@@ -299,7 +299,7 @@ export function SignatureMenuSection({
                   <span className="text-[#D4A017]">₹{cartSummary.totalAmount}</span>
                 </p>
                 <p className="text-xs text-[#FDF7DE]/75">
-                  Fresh banana leaf included · Proceed below to pick your delivery slot
+                  Proceed below to pick your delivery slot
                 </p>
               </div>
             </div>
