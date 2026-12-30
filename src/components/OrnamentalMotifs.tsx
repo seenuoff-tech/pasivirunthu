@@ -5,10 +5,9 @@ import type { DietaryType, WhyChooseItem } from '../data/restaurantData';
 export function BrandEmblem({ className = 'w-10 h-10' }: { className?: string }) {
   return (
     <img
-      src={bananaLeafAnimated}
-      alt=""
-      aria-hidden="true"
-      className={`object-contain select-none drop-shadow-sm ${className}`}
+      src="/assets/images/pasivirundhulogo.jpeg"
+      alt="Pasi Virundhu Logo"
+      className={`rounded-full object-cover select-none drop-shadow-sm ${className}`}
     />
   );
 }

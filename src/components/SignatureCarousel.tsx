@@ -145,7 +145,7 @@ export function SignatureCarousel({ dishes = SIGNATURE_DISHES }: { dishes?: Sign
                       <p className="text-[#F5E6C4] text-xs tracking-[0.3em]" aria-hidden="true">
                         ⟫⟫ ✦ ⟪⟪
                       </p>
-                      <h3 className="mt-1 font-serif-display text-base text-[#E8C27A]">
+                      <h3 className="mt-1 font-serif-display font-bold text-base text-[#E8C27A]">
                         {dish.name}
                       </h3>
                     </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
-import { BrandEmblem } from './OrnamentalMotifs';
+import { BrandEmblem, IndianBananaLeafAccent } from './OrnamentalMotifs';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 
 const NAV_LINKS = [
@@ -50,13 +50,14 @@ export function Navbar({
                     key={link.href}
                     href={link.href}
                     onClick={() => setActiveHref(link.href)}
-                    className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#386641] ${
+                    className={`relative py-1 flex flex-col items-center gap-0.5 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#386641] ${
                       isActive
                         ? 'text-[#9A2B1D] font-semibold'
                         : 'text-[#18361E] hover:text-[#9A2B1D]'
                     }`}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <IndianBananaLeafAccent className="w-5 h-3.5" />
                   </a>
                 );
               })}
@@ -90,7 +91,7 @@ export function Navbar({
                 aria-label="Explore Menu"
                 className="inline-flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#386641]"
               >
-                <BrandEmblem className="w-8 h-8 sm:w-9 sm:h-9" />
+                <IndianBananaLeafAccent className="w-8 h-8 sm:w-9 sm:h-9" />
               </a>
             </div>
           </div>
@@ -109,13 +110,14 @@ export function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={() => setActiveHref(link.href)}
-                  className={`py-1 whitespace-nowrap transition-colors ${
+                  className={`py-1 flex flex-col items-center gap-0.5 whitespace-nowrap transition-colors ${
                     isActive
                       ? 'text-[#9A2B1D] font-semibold'
                       : 'text-[#18361E] hover:text-[#9A2B1D]'
                   }`}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  <IndianBananaLeafAccent className="w-4 h-3" />
                 </a>
               );
             })}

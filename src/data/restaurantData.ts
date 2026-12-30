@@ -76,7 +76,7 @@ export const RESTAURANT_INFO = {
   landmark: '200 metres east of Sri Kapaleeshwarar Temple tank',
   phoneDisplay: '+91 96000 59968',
   phoneHref: 'tel:+919600059968',
-  whatsappNumber: '917305408727',
+  whatsappNumber: '919080917850',
   email: 'reservations@pasivirundhu.in',
   lunchHours: '12:00 PM – 3:30 PM',
   dinnerHours: '6:30 PM – 10:45 PM',

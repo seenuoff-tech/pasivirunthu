@@ -107,6 +107,7 @@ export function ZomatoCartView({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [confirmed, setConfirmed] = useState<OrderConfirmation | null>(null);
+  const [waUrl, setWaUrl] = useState<string>('');
 
   useEffect(() => {
     if (preselectedNote) {
@@ -200,6 +201,7 @@ export function ZomatoCartView({
     if (Object.keys(errors).length > 0) return;
 
     setSubmitting(true);
+    const waWindow = window.open('about:blank', '_blank');
     try {
       const res = await fetch('/api/reservations', {
         method: 'POST',
@@ -239,8 +241,37 @@ export function ZomatoCartView({
 
       setConfirmed(payload.reservation);
       setFieldErrors({});
+
+      const itemsSummary = cartItems
+        .map((item) => `• ${item.name} × ${item.quantity} (₹${item.lineTotal})`)
+        .join('\n');
+      const waMessage = [
+        `🌿 *New Order — ${RESTAURANT_INFO.brandName}*`,
+        `Order ID: ${payload.reservation.confirmationCode}`,
+        `Name: ${name.trim()}`,
+        `Phone: ${phone.trim()}`,
+        `Address: ${deliveryAddress.trim()}`,
+        `Slot: ${date} · ${time}`,
+        '',
+        '*Items:*',
+        itemsSummary,
+        '',
+        `Item Total: ₹${totals.amount}`,
+        `Taxes & GST (5%): ₹${totals.tax}`,
+        `Delivery Fee: ₹${totals.deliveryFee}`,
+        `*Grand Total: ₹${totals.grandTotal}*`,
+      ].join('\n');
+      const nextWaUrl = `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
+      setWaUrl(nextWaUrl);
+      if (waWindow && !waWindow.closed) {
+        waWindow.location.href = nextWaUrl;
+      } else {
+        window.open(nextWaUrl, '_blank', 'noopener,noreferrer');
+      }
+
       onClearCart();
     } catch {
+      waWindow?.close();
       setSubmitError('Unable to reach server. Please try again.');
     } finally {
       setSubmitting(false);
@@ -354,6 +385,17 @@ export function ZomatoCartView({
                   </p>
                 )}
               </div>
+
+              {waUrl && (
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+                >
+                  Send Order on WhatsApp
+                </a>
+              )}
 
               <button
                 type="button"

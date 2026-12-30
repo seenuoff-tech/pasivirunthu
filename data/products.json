@@ -23,7 +23,7 @@
     "spiceLevel": "Medium",
     "regionNote": "Non-Veg · Cloud Kitchen Special",
     "description": "Fragrant spiced biryani rice topped with crisp, juicy South Indian Chicken 65 morsels tossed in curry leaves and roasted spices.",
-    "image": "/assets/images/65briyaniimage.PNG",
+    "image": "/assets/images/65briyaniimage.png",
     "imageAlt": "Hot 65 Biryani served on a fresh green banana leaf with raita",
     "pairing": "Includes crisp Chicken 65 topping, salna & raita"
   },
@@ -51,7 +51,7 @@
     "spiceLevel": "Medium",
     "regionNote": "Non-Veg · Crispy Starter",
     "description": "Crunchy, golden-fried boneless chicken bites coated in spiced gram flour, rice flour, ginger-garlic, and crisp curry leaves.",
-    "image": "/assets/images/chickenpakodaaimage.JPEG",
+    "image": "/assets/images/chickenpakodaaimage.jpg",
     "imageAlt": "Crispy South Indian Chicken Pakoda with fried curry leaves",
     "pairing": "Ideal side with Biryani or Coconut Milk Rice"
   },
@@ -79,7 +79,7 @@
     "spiceLevel": "Medium",
     "regionNote": "Non-Veg Combo · Freshly Made",
     "description": "Four soft, whole-wheat homestyle chapathis paired with rich, slow-simmered Tamil Nadu chicken curry cooked with fresh curry leaves and roasted spices.",
-    "image": "/assets/images/4pcschapatichickencurry.PNG",
+    "image": "/assets/images/4pcschapatichickencurry.png",
     "imageAlt": "Homestyle chapathis on banana leaf paired with clay pot chicken curry",
     "pairing": "Complete single meal combo — 4 chapathis + hearty chicken curry"
   },
@@ -96,20 +96,6 @@
     "image": "/assets/images/Chicken Biryani + Chicken 65 + Bread Halwa Combo.png",
     "imageAlt": "Chicken Biryani, crispy Chicken 65, and golden Bread Halwa combo on banana leaf",
     "pairing": "Complete meal combo with brinjal thokku & onion raita"
-  },
-  {
-    "id": "coconut-milk-rice",
-    "name": "Coconut Milk Rice",
-    "tamilName": "தேங்காய் பால் சாதம்",
-    "category": "veg",
-    "dietary": "veg",
-    "priceInr": 120,
-    "spiceLevel": "Mild",
-    "regionNote": "Veg · Aromatic Classic",
-    "description": "Silky steamed rice cooked gently in fresh first-press coconut milk, whole green cardamom, cloves, bay leaf, and crisp ghee-fried cashews.",
-    "image": "/assets/images/cocountmilkriceimage.jpg",
-    "imageAlt": "Traditional South Indian Coconut Milk Rice in a hammered brass bowl on banana leaf",
-    "pairing": "Pairs delightfully with Cauliflower Pakoda or Chicken Curry"
   },
   {
     "id": "cauliflower-pakoda",
@@ -166,18 +152,18 @@
     "pairing": "Great with Cauliflower Pakoda or Chicken Pakoda"
   },
   {
-    "id": "coconut-rice",
-    "name": "Coconut Rice",
-    "tamilName": "தேங்காய் சாதம்",
+    "id": "lemon-rice",
+    "name": "Lemon Rice",
+    "tamilName": "எலுமிச்சை சாதம்",
     "category": "veg",
     "dietary": "veg",
-    "priceInr": 80,
+    "priceInr": 75,
     "spiceLevel": "Mild",
-    "regionNote": "Veg · Aromatic Rice Variety",
-    "description": "Fluffy steamed rice tossed with freshly grated coconut, roasted cashews, urad dal, mustard seeds, and fragrant curry leaves.",
-    "image": "/assets/images/cocountmilkriceimage.jpg",
-    "imageAlt": "South Indian Coconut Rice garnished with cashews and curry leaves",
-    "pairing": "Pairs delightfully with Chicken 65 or Cauliflower Pakoda"
+    "regionNote": "Veg · Tangy Classic",
+    "description": "Zesty South Indian lemon rice tempered with mustard seeds, chana dal, roasted peanuts, turmeric, green chillies, and fresh curry leaves.",
+    "image": "/assets/images/lemonricee.jpg",
+    "imageAlt": "Traditional South Indian Lemon Rice tempered with peanuts and curry leaves",
+    "pairing": "Pairs well with Cauliflower Pakoda or Chicken 65"
   },
   {
     "id": "bread-halwa",
